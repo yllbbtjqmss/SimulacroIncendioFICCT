@@ -1,0 +1,229 @@
+{
+    "unity": "6000.4.9f1",
+    "escena": "FICCT236",
+    "limites": "Player real de desarrollo; tiempos de propagacion acelerados, teletransporte SOLO del jugador para preparar casos; los NPC no se teletransportan. No equivale a recorrido manual completo.",
+    "correcto": true,
+    "pasos": [
+        {
+            "prueba": "AF_escena_inicial",
+            "detalle": "FICCT236",
+            "correcto": true
+        },
+        {
+            "prueba": "A_inicio",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "I_poblacion",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "A_movimiento_InputSystem",
+            "detalle": "Desde=(0.0000, 0.0350, 3.0000) hasta=(0.0000, 0.0350, 4.1297) input=(0.00, 1.00) colision=Below forward=(0.00, 0.00, 1.00)",
+            "correcto": true
+        },
+        {
+            "prueba": "E_agachado_InputSystem",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "E_incorporarse_al_soltar_C",
+            "detalle": "altura=1.8",
+            "correcto": true
+        },
+        {
+            "prueba": "J_actividad_previa",
+            "detalle": "NPC con movimiento=20",
+            "correcto": true
+        },
+        {
+            "prueba": "O_extintor_E",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "B_incendio_automatico",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "D_humo_danio_real",
+            "detalle": "De pie=8.035568",
+            "correcto": true
+        },
+        {
+            "prueba": "E_reduccion_humo",
+            "detalle": "Agachado=3.019997",
+            "correcto": true
+        },
+        {
+            "prueba": "C_crecimiento",
+            "detalle": "Intensidad=0.7955358",
+            "correcto": true
+        },
+        {
+            "prueba": "P_descarga_Raycast_particulas",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Q_fuego_pequeno_extinguido",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "F_pulsador_E",
+            "detalle": "[E] Activar alarma de incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "G_sirena",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "H_luces",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "K_evacuacion",
+            "detalle": "FICCT-NPC-00:PathComplete | FICCT-NPC-01:PathComplete | FICCT-NPC-02:PathComplete | FICCT-NPC-03:PathComplete | FICCT-NPC-04:PathComplete | FICCT-NPC-05:PathComplete | FICCT-NPC-06:PathComplete | FICCT-NPC-07:PathComplete | FICCT-NPC-08:PathComplete | FICCT-NPC-09:PathComplete | FICCT-NPC-10:PathComplete | FICCT-NPC-11:PathComplete | FICCT-NPC-12:PathComplete | FICCT-NPC-13:PathComplete | FICCT-NPC-14:PathComplete | FICCT-NPC-15:PathComplete | FICCT-NPC-16:PathComplete | FICCT-NPC-17:PathComplete | FICCT-NPC-18:PathComplete | FICCT-NPC-19:PathComplete",
+            "correcto": true
+        },
+        {
+            "prueba": "L_variacion",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "C_propagacion",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "R_fuego_grande_no_apagable",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "V_dos_salidas",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "S_bloqueo_seguro_reintentos",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "S_carving_REAL",
+            "detalle": "Longitud antes=8.003999 despues=33.34739",
+            "correcto": true
+        },
+        {
+            "prueba": "T_ruta_alternativa",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "U_estados_independientes",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "U_control_render_GPU",
+            "detalle": "RGBA(0.004, 0.820, 0.820, 1.000)",
+            "correcto": true
+        },
+        {
+            "prueba": "U_ShaderGraph_GPU",
+            "detalle": "RGBA(0.008, 0.122, 0.031, 1.000) | RGBA(0.114, 0.820, 0.435, 1.000) | RGBA(0.820, 0.075, 0.051, 1.000)",
+            "correcto": true
+        },
+        {
+            "prueba": "M_desorientado_E",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "N_tres_seguidores",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "X_cronometro",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "K_llegada_NPC",
+            "detalle": "Evacuados=21",
+            "correcto": true
+        },
+        {
+            "prueba": "Y_misiones_y_rescates",
+            "detalle": "Rescatados=3",
+            "correcto": true
+        },
+        {
+            "prueba": "Z_victoria",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "W_llegadas_unicas",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Z_resultados_congelados",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Z_interaccion_exclusiva_final",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "AA_reinicio_victoria_R",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Z_derrota_tiempo",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "AA_reinicio_derrota_boton",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "F_alarma_automatica_sin_mision",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "F_mision_despues_de_automatica",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Z_derrota_salud",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "AB_sin_excepciones",
+            "detalle": "",
+            "correcto": true
+        }
+    ],
+    "errores": []
+}

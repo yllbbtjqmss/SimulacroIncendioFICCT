@@ -1,0 +1,4 @@
+PASS: instalacion nativa, 24 NPC (20+3+1), referencias y dos salidas con rutas completas.
+PASS: segunda instalacion sin duplicados; firma serializada de Edificio/Exteriores sin cambios.
+Esto NO certifica comportamiento en Play. Ese resultado se registra por separado en el ejecutable.
+Firma candidato=B9AAD188CE9B93DDE8732C0C099353BB9B0D51FCD443CF3476EB4AE392480CDD

@@ -8,20 +8,71 @@
 
 ## Tareas
 - [x] Respaldo, auditoría y commit base.
-- [x] Extensiones docentes escritas, compiladas con opciones reales (falta certificar partida).
+- [x] Extensiones docentes compiladas y comprobadas dentro del player real.
 - [x] Coordinador, fuego/humo/extintor/interacciones escritos; integración en copia creada.
 - [x] 24 NPC, rescates y rutas escritos; posiciones iniciales con rutas comprobadas nativamente.
-- [x] Shader Graph real generado/importado sin errores; HUD/resultados implementados (prueba visual pendiente).
+- [x] Shader Graph real importado y medido en GPU; HUD/resultados comprobados dentro del player.
 - [x] Instalador y validador creados; segunda instalación sin duplicados y arquitectura sin cambios en copia.
-- [ ] Compilación real y pruebas nativas/partida.
-- [ ] Build Windows, prueba del ejecutable, ZIP.
-- [ ] README, guion de video e informe/commits finales.
+- [x] Compilación real y pruebas nativas/partida: 44/44 PASS en el player actualizado.
+- [x] Build Windows nativo 3 + actualización Mono con opciones PLAYER reales; ejecutable probado.
+- [x] ZIP, hashes/CRC y prueba del EXE extraído: 44/44 nuevamente en ventana normal.
+- [x] README, guion de video e informe preparados; commits de implementación reales.
+- [ ] Nuevo BuildPipeline completo tras activar licencia válida del Editor (bloqueo externo, no ocultarlo).
+- [ ] Video: guion listo, no grabado; recorrido manual continuo no certificado.
 
 ## Pruebas realizadas hasta este punto
 - Consulta nativa inicial: Unity 6000.4.9f1, fuera de Play, escena única FICCT236, sin cambios pendientes.
 - Compilación Runtime/Editor con `Tools/Verificar-FICCT.ps1`: sin errores, advertencias de APIs obsoletas.
 - Primer ensayo nativo de instalación detectó `new NavMeshPath()` en inicializador de MonoBehaviour (24 excepciones). Corregido: creación en Awake. El primer informe NO cuenta como éxito limpio.
 - Copia integrada generada en `Assets/FICCTJugabilidad/Build/FICCT236.unity`, sin modificar la escena original. Falta repetir ensayo tras la corrección y probar comportamiento real.
+- Se añadió `PruebaPartidaFICCT.cs`: prueba automatizada del player con Input System/PhysX/NavMesh/GPU, victoria, derrota y recargas. Todavía NO se declara pasada.
+- Commit de implementación: extensiones docentes y componentes runtime registrados; consultar `git log` para el hash vigente.
+- Build Windows iniciado mediante `Tools/UnityFICCT_BuildJugabilidad.cs.txt`, transcripción prevista `Respaldos/Jugabilidad_BuildWindows.json`. El comando nativo repite primero la instalación en copia. No lanzar un segundo build mientras el primero siga activo.
+- README y guion de video creados. El video NO se ha grabado.
+
+## Archivos de implementación nuevos
+- `Assets/Scripts/FICCT/Jugabilidad/`: PartidaFICCT, FocoIncendioFICCT, InteraccionFICCT, ObjetivoFICCT, PersonaSimulacroFICCT, SalidaFICCT, ZonaEncuentroFICCT, SenalFICCT, HUDFICCT, PruebaPartidaFICCT.
+- `Assets/Editor/FICCT/InstaladorJugabilidadFICCT.cs`, `PruebasJugabilidadFICCT.cs`.
+- `Assets/FICCTJugabilidad/`: Shader Graph, material de señal, extintor, materiales de ropa/espuma y referencias a las acciones originales; copia integrada para build.
+- Tools: generador del Shader Graph, comandos IPC de instalación/build, lanzador de pruebas del player.
+- Originales modificados aditivamente: controlador, salud, fuego, gestor, humo, luces y persona. LimiteEscenario intacto. Puertas/mamparas ceden E al selector central.
+
+## Reanudación: primer player real
+- Commit runtime: `b80a027`; base `9cb07be`.
+- Build nativo: Succeeded, 0 errores, 485 advertencias (principalmente ConvGeneric del paquete IA existente), 247439292 bytes. El puente señaló fallo por advertencias pese al resultado real de BuildPipeline.
+- Ejecutado player Windows con GPU real. Informe: `Builds/Pruebas/Partida_20261212_053543.json`; log adyacente.
+- Aprobó: 24 agentes/20 en actividad, C, incendio/crecimiento/propagación, daño 8.00/s frente a 3.00/s agachado, recogida/E/alarma, sirena/luces, Raycast/espuma, extinción pequeña/resistencia grande, dos rutas iniciales, desorientado, tres seguidores y llegadas, victoria/derrotas, contador único y ambos reinicios.
+- FALLARON cinco comprobaciones: movimiento WASD, Carve real (ruta 8.004 m antes/después), alternativa, señales independientes y colores GPU (negros). No se declara finalizado.
+- Cambios posteriores aún NO incluidos en ese EXE: clearance del agachado, exclusividad E en resultados, bloqueo seguro/reintentos, reserva de foco, propagación sin actores cercanos y no reingreso de evacuados; validador robusto/APIs actuales.
+- No quedaron builds ni pruebas ejecutándose al retomar. Se conservan cambios de configuración generados por Unity; se revisarán antes de commit.
+- Auditoría intermedia ejecutada: escenas fuente, generadores y LimiteEscenario idénticos al respaldo; 273 GUID válidos y únicos (`Respaldos/Jugabilidad_AuditoriaIntermedia.json`).
+- Consulta nativa: escena fuente limpia/fuera de Play; jugador (0, 0.05, 3), sin contacto arquitectónico inicial; Move contiene WASD; cámara activa y Shader Graph soportado/sin errores de importación. Faltaba detalle runtime para diagnosticar el desplazamiento.
+- Compilación separada Runtime/Editor de la segunda iteración: sin errores ni advertencias C#. Build nativo de iteración 2 en curso, salida `Respaldos/Jugabilidad_BuildWindows_Iteracion2.json`.
+- Iteración 2 agrega motivo de rechazo del bloqueo, duración desde su activación real, reintentos acotados en prueba, verificación de incorporarse y exclusividad E final, control cian de render y RenderRequest URP explícito. No se debilitaron umbrales de Carve/color/movimiento.
+- Build iteración 2: Succeeded, 0 errores, 485 advertencias, 247444464 bytes. Player `Partida_20261212_054347.json`: falló, no entrega aprobada. Confirmó C/soltar C y demás casos hasta bloqueo; abortó en creación del control GPU porque Shader.Find devolvió null (shader de control excluido del build).
+- Diagnóstico confirmado de movimiento: input (0,1), contacto sólo Below, desplazamiento 0.1219 m; `minMoveDistance=0.001` original descarta desplazamientos submilimétricos a FPS altos. Corrección mínima en Awake: minMoveDistance=0.
+- Rechazos de bloqueo identificaron consultas desde escaleras. Iteración 3 consulta CalculatePath del agente vinculado, evitando reproyección a otro polígono/piso; conserva PathComplete y protección de actores/alternativa. Añade material de control GPU en Resources para inclusión real y habilita agentes en Start después de NavMeshSurface.
+- Auditoría ampliada de referencias terminada: ninguna referencia NUEVA sin resolver. Hay 13 referencias preexistentes no localizadas por escaneo de .meta (principalmente ajustes URP); se conservan, no se inventan GUID. Evidencia `Respaldos/Jugabilidad_AuditoriaReferencias.json`.
+- Build 3 generado: Succeeded, 0 errores, 485 advertencias, 247463472 bytes. Player 3 en ejecución; lanzador ahora registra SHA256 del EXE y Assembly-CSharp.dll junto al JSON para vincular evidencia y binarios.
+- Prueba GPU aislada en Editor completada con RenderRequest tras inicialización: normal verde tenue (0.004,0.118,0.024), emergencia verde (0.110,1,0.427), bloqueo rojo (1,0.067,0.043); PNG y transcripción en Respaldos. No sustituye aún el player GPU.
+- Commits adicionales reales: `87b9a5d` instalador/recursos; ajustes serializados de Unity en commit separado. Herramienta de ZIP exige informe aprobado y hashes runtime coincidentes, verifica CRC y cada archivo extraído.
+- Player 3 `Partida_20261212_054751.json`: movimiento YA PASA (1.1205 m/0.35 s), control GPU cian y Shader Graph GPU YA PASAN, seguimiento/victoria/derrotas/reinicios/exclusividad E pasan. Persistían bloqueo/Carve/señales y un test de variación que consultaba antes de elegir rutas.
+- Diagnóstico nativo adicional sobre datos ORIGINALES: desde P2–P4 la consulta directa a la alternativa resulta incompleta incluso sin incendio; todos los tramos NPC→PB y PB→alternativa son completos. `Respaldos/Jugabilidad_RutasSegmentadas.json` conserva resultados (el puente marca advertencia por duplicación temporal de superficie al abrir copia; se descartó esa copia, sin guardar fuente).
+- Solución efectiva: un punto de navegación aditivo en PB (0,0,12), con validación y recorrido real por etapas. NO se modificó/horneó NavMesh, ni arquitectura, ni se aceptaron rutas parciales. Seguidores pueden usar PB si falla una consulta larga. El test de evacuación espera elección real, no confunde rutas de actividad previa con evacuación.
+- Build 4 en curso: incluye esa corrección, espuma no reducida por escala de boquilla, trigger de quemadura ajustado al ancho real de las llamas de bloqueo y pruebas de alarma automática/sin misión + misión posterior.
+- Auditoría final de archivos/referencias terminó: 275 GUID válidos/únicos, escenas/generadores/límites intactos y cero referencias nuevas sin resolver.
+- Log del player 3 revisado: sin `Failed to create agent`, excepciones ni errores; la habilitación diferida tras NavMeshSurface eliminó los 24 avisos iniciales.
+- Reinicio del servidor interrumpió build 4 y cerró Unity/los workers. Instalación 4 SÍ dejó informe limpio `Respaldos/Jugabilidad_Nativa_20261212_055521/InstalacionYReferencias.txt`, pero NO produjo BuildWindows.txt ni actualizó runtime (DLL sigue siendo build 3, 05:47:32). No se confunde instalación con build terminado.
+- Fuente FICCT236 después del reinicio: mismo SHA256 original. Sin procesos Unity/player/build supervivientes. Se reabrió el mismo proyecto con Unity 6000.4.9f1 (nuevo PID inicial 24600), sin restaurar ni sobrescribir escenas; hay que esperar inicio/puente, comprobar escena y reejecutar SOLO build pendiente.
+- Bloqueo externo confirmado: la nueva apertura solicita activación válida (`No valid Unity Editor license found`). El Editor no llegó a abrir el proyecto/puente. No se alteraron licencias ni se elude la activación. BuildPipeline completo 4 queda pendiente de licencia.
+- Recuperación legítima del player: compilación con `.rsp` PLAYER real (UNITY_STANDALONE_WIN/DEVELOPMENT_BUILD, SIN UNITY_EDITOR), Roslyn/source generators instalados. DLL nativa 3 original era idéntica a la salida Bee (SHA256 C9F284...513F); respaldo completo DLL/PDB antes de actualizar en `Respaldos/Jugabilidad_HotfixMono_20261212_070032/`. Se actualizó sólo el ensamblado Mono del juego en el build existente; NO se afirma nuevo build completo. Registro `ACTUALIZACION_MONO.json` dentro del build.
+- Compatibilidad en PartidaFICCT: crea únicamente el paso PB aditivo al iniciar si la copia anterior no lo serializaba y valida SamplePosition/altura. No modifica arquitectura ni datos NavMesh. No duplica sistemas.
+- Player actualizado ejecutándose con pruebas reales; nueva compilación separada Runtime/Editor también pasó sin errores/advertencias. Auditoría final ampliada en ejecución por el meta de Resources autogenerado por Unity.
+- Primer intento Mono rechazado por el player al deserializar nivel (`Position out of bounds`), sin llegar a emitir JSON: añadir un campo Transform serializado no es compatible con ese nivel binario. NO se entregó ni empaquetó. Se corrigió a propiedad con caché privada no serializada que encuentra/crea sólo el punto aditivo. Se restauró exclusivamente nuestra DLL base respaldada antes de recompilar. Segundo hotfix en `Respaldos/Jugabilidad_HotfixMono_20261212_070452/`; el player YA deserializa, inicia y pasa controles/recogida en prueba; esperar el informe completo.
+- RESULTADO APROBADO: `Partida_20261212_070503.json`, 44/44, 0 errores, exitCode 0. Carve real 8.004→33.347 m, recálculo, señales independientes, GPU, 3 rescates, victoria/derrotas, reinicios y alarma automática/manual posterior PASS. Evidencia íntegra y hashes copiados a `Evidencia/`. Runtime SHA256 `04770D6E6BEEB1FA9642270E285D2AAE67EAC3A79A92726305E6D3834CCCE01C`.
+- Auditoría final posterior a recursos de prueba/reinicio: 279 GUID válidos/únicos y cero referencias nuevas sin resolver; fuente/arquitectura intactas. Copia versionable en `Evidencia/`. Compilación separada Runtime/Editor de la fuente definitiva después de la propiedad compatible: sin errores/advertencias.
+- ZIP creado y validado CRC + SHA256 de cada archivo extraído: `Builds/EntregaFICCT_20261212_070939.zip`, 341 archivos, 91043603 bytes, SHA256 `ca58a60eed8197cbbd4a3726cbd187bde6ff6410c2b93455eddb2a9e53b5069c`. El EXE extraído se está probando mediante `-ConVentana` (sin batchmode), desde `Builds/VerificacionZIP_20261212_070939/SimulacroIncendioFICCT/`.
+- CIERRE: copia extraída con ventana normal aprobó 44/44, 0 errores, salida 0 (`Partida_20261212_071037.json`). Se revalidaron CRC y los 341 hashes DESPUÉS de jugar. Misma DLL runtime y EXE. Evidencia posterior y cierre en el repositorio; ZIP no modificado.
 
 ## Siguiente tarea
-Implementar y ejecutar la prueba automatizada dentro del player/Play, repetir instalación nativa, construir Windows y corregir cualquier fallo. No ejecutar generadores ni sobrescribir la escena abierta.
+Entrega jugable comprobada y empaquetada. Para presentar ahora, extraer el ZIP y ejecutar el EXE completo. Pendientes externos: activar licencia legítima si se necesita el Editor/nuevo BuildPipeline completo, y grabar video/ensayar recorrido manual. No rehacer implementación ni arquitectura. Ver informe final y evidencia; nunca declarar un cuarto BuildPipeline terminado ni video grabado. No hacer push sin autorización.

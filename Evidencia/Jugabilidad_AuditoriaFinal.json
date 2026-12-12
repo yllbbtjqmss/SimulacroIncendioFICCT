@@ -1,0 +1,92 @@
+{
+  "arquitectura_y_escenas_originales_intactas": true,
+  "generadores_arquitectonicos_intactos": true,
+  "guid_validos_unicos": 279,
+  "archivos_previos_con_diferencias": [
+    "Assets\\Scripts\\ControladorPrimeraPersona.cs",
+    "Assets\\Scripts\\Emergencia\\Fuego.cs",
+    "Assets\\Scripts\\Emergencia\\GestorEmergencia.cs",
+    "Assets\\Scripts\\Emergencia\\HumoAmbiente.cs",
+    "Assets\\Scripts\\Emergencia\\LucesAlarma.cs",
+    "Assets\\Scripts\\Emergencia\\PersonaEvacuando.cs",
+    "Assets\\Scripts\\Emergencia\\SaludJugador.cs",
+    "Assets\\Scripts\\FICCT\\FICCTMampara.cs",
+    "Assets\\Scripts\\FICCT\\FICCTPuertaInteractiva.cs",
+    "Assets\\Settings\\DefaultVolumeProfile.asset",
+    "Assets\\Settings\\PC_RPAsset.asset",
+    "Assets\\Settings\\UniversalRenderPipelineGlobalSettings.asset",
+    "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF - Fallback.asset",
+    "ProjectSettings\\EditorBuildSettings.asset",
+    "ProjectSettings\\ProjectSettings.asset",
+    "ProjectSettings\\Packages\\com.unity.probuilder\\Settings.json"
+  ],
+  "referencias_nuevas_sin_resolver": [],
+  "referencias_preexistentes_sin_resolver": [
+    {
+      "archivo": "Assets\\Settings\\DefaultVolumeProfile.asset",
+      "guid": "5a00a63fdd6bd2a45ab1f2d869305ffd",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\DefaultVolumeProfile.asset",
+      "guid": "60f3b30c03e6ba64d9a27dc9dba8f28d",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\DefaultVolumeProfile.asset",
+      "guid": "0fd9ee276a1023e439cf7a9c393195fa",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\DefaultVolumeProfile.asset",
+      "guid": "74955a4b0b4243bc87231e8b59ed9140",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\PC_Renderer.asset",
+      "guid": "57d7c4c16e2765b47a4d2069b311bffe",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\PC_Renderer.asset",
+      "guid": "e5c6678ed2aaa91408dd3df699057aae",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\PC_Renderer.asset",
+      "guid": "03cfc4915c15d504a9ed85ecc404e607",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\PC_Renderer.asset",
+      "guid": "53a11f4ebaebf4049b3638ef78dc9664",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\PC_Renderer.asset",
+      "guid": "24ec0e140fb444a44ab96ee80844e18e",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\PC_Renderer.asset",
+      "guid": "8f96cd657dc40064aa21efcc7e50a2e7",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\Settings\\PC_Renderer.asset",
+      "guid": "b9a23f869c4fd45f19c5ada54dd82176",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\TutorialInfo\\Scripts\\Readme.cs.meta",
+      "guid": "a186f8a87ca4f4d3aa864638ad5dfb65",
+      "preexistente": true
+    },
+    {
+      "archivo": "Assets\\TextMesh Pro\\Resources\\TMP Settings.asset",
+      "guid": "c41005c129ba4d66911b75229fd70b45",
+      "preexistente": true
+    }
+  ],
+  "limite": "Auditoria de archivos/GUÍD, no de comportamiento Play."
+}

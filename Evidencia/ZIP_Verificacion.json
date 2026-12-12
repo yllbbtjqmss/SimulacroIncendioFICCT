@@ -1,0 +1,15 @@
+{
+  "zip": "Builds\\EntregaFICCT_20261212_070939.zip",
+  "sha256": "ca58a60eed8197cbbd4a3726cbd187bde6ff6410c2b93455eddb2a9e53b5069c",
+  "bytes": 91043603,
+  "crc_correcto": true,
+  "archivos_sha256_verificados": 341,
+  "player_extraido_ventana": "Partida_20261212_071037.json",
+  "comprobaciones_aprobadas": 44,
+  "errores": 0,
+  "exitCode": 0,
+  "sha256_exe": "93C19F9E7C681845D34407807D33B6438E781DD34C4D8895EBDF2C6FB083711D",
+  "sha256_runtime": "04770D6E6BEEB1FA9642270E285D2AAE67EAC3A79A92726305E6D3834CCCE01C",
+  "tipo_build": "Build nativo 3 + hotfix Mono comprobado; NO BuildPipeline 4 completo",
+  "limitaciones": "Editor requiere activar licencia valida; video no grabado; prueba automatizada, no partida manual continua"
+}
