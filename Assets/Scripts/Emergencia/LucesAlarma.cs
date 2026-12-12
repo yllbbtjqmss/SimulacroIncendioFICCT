@@ -9,6 +9,11 @@ public class LucesAlarma : MonoBehaviour
     [SerializeField] float velocidad = 2f;
     [SerializeField] float intendidadSolEmergencia = 0.4f;
     [SerializeField] float intensidadCieloEmergencia = 0.3f;
+    [SerializeField] Light[] lucesNormales=Array.Empty<Light>();
+    [SerializeField] Renderer[] luminariasNormales=Array.Empty<Renderer>();
+    [SerializeField] Light[] respaldoEmergencia=Array.Empty<Light>();
+    [SerializeField] bool conservarLuzNatural;
+    public bool Activas => activas;
 
     bool activas;
 
@@ -18,12 +23,18 @@ public class LucesAlarma : MonoBehaviour
         {
             luz.enabled = false;
         }
+        foreach(var l in respaldoEmergencia) if(l!=null) l.enabled=false;
     }
 
     public void Activar()
     {
         activas = true;
-        sol.intensity = intendidadSolEmergencia;
+        if(!conservarLuzNatural) sol.intensity = intendidadSolEmergencia;
+        foreach(var l in lucesNormales) if(l!=null) l.enabled=false;
+        foreach(var l in respaldoEmergencia) if(l!=null) l.enabled=true;
+        var bloque=new MaterialPropertyBlock();
+        foreach(var r in luminariasNormales) if(r!=null)
+        { r.GetPropertyBlock(bloque); bloque.SetColor("_EmissionColor",Color.black); r.SetPropertyBlock(bloque); bloque.Clear(); }
 
         RenderSettings.ambientIntensity = intensidadCieloEmergencia;
         DynamicGI.UpdateEnvironment();

@@ -10,6 +10,14 @@ public class ControladorPrimeraPersona : MonoBehaviour
     [SerializeField] InputActionReference accionMover;
     [SerializeField] InputActionReference accionMirar;
     [SerializeField] InputActionReference accionCorrer;
+    [SerializeField] InputActionReference accionAgacharse;
+    [Header("Agachado (aditivo)")]
+    [SerializeField] float alturaAgachado=1.1f;
+    [SerializeField] float velocidadAgachado=1.6f;
+    [SerializeField] float rapidezAgachado=4;
+    public bool Agachado { get; private set; }
+    float alturaNormal;
+    Vector3 camaraNormal;
 
     [Header("Velocidades (m/s)")]
     [SerializeField] float velocidadCaminar = 3.2f;
@@ -27,6 +35,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
     void Awake()
     {
         controlador = GetComponent<CharacterController>();
+        alturaNormal=controlador.height; camaraNormal=camara.localPosition;
     }
 
     void OnEnable()
@@ -34,6 +43,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
         accionMover.action.Enable();
         accionMirar.action.Enable();
         accionCorrer.action.Enable();
+        if(accionAgacharse!=null) accionAgacharse.action.Enable();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -46,6 +56,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
 
     void Update()
     {
+        ActualizarAgachado(accionAgacharse!=null?accionAgacharse.action.IsPressed():Keyboard.current!=null && Keyboard.current.cKey.isPressed,Time.deltaTime);
         Mirar();
         Mover();
     }
@@ -63,7 +74,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
     void Mover()
     {
         Vector2 entrada = accionMover.action.ReadValue<Vector2>();
-        float velocidad = accionCorrer.action.IsPressed() ? velocidadCorrer : velocidadCaminar;
+        float velocidad = Agachado?velocidadAgachado:accionCorrer.action.IsPressed() ? velocidadCorrer : velocidadCaminar;
 
         // Convierte la tecla pulsada en una dirección según hacia dónde mira el jugador.
         Vector3 direccion = transform.right * entrada.x + transform.forward * entrada.y;
@@ -83,9 +94,29 @@ public class ControladorPrimeraPersona : MonoBehaviour
     // CharacterController impide mover al jugador directamente: se apaga, se mueve y se enciende.
     public void Teletransportar(Vector3 posicion)
     {
+        if(controlador==null) controlador=GetComponent<CharacterController>();
         controlador.enabled = false;
         transform.position = posicion;
         controlador.enabled = true;
         velocidadVertical = 0f;
+    }
+
+    public void ActualizarAgachado(bool solicitado,float dt)
+    {
+        if(controlador==null) return;
+        bool bloqueado=false;
+        if(!solicitado && controlador.height<alturaNormal-0.01f)
+        {
+            float r=controlador.radius*0.98f;
+            var a=transform.position+Vector3.up*(r+0.03f);
+            var b=transform.position+Vector3.up*(alturaNormal-r);
+            foreach(var c in Physics.OverlapCapsule(a,b,r,~0,QueryTriggerInteraction.Ignore))
+                if(!c.transform.IsChildOf(transform)) { bloqueado=true; break; }
+        }
+        Agachado=solicitado || bloqueado;
+        controlador.height=Mathf.MoveTowards(controlador.height,Agachado?alturaAgachado:alturaNormal,rapidezAgachado*dt);
+        var centro=controlador.center; centro.y=controlador.height/2; controlador.center=centro;
+        var destino=camaraNormal+Vector3.down*(alturaNormal-controlador.height);
+        camara.localPosition=Vector3.Lerp(camara.localPosition,destino,Mathf.Clamp01(rapidezAgachado*dt*3));
     }
 }

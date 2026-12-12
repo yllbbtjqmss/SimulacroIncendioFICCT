@@ -23,6 +23,24 @@ public class SaludJugador : MonoBehaviour
     float vida;
     float tiempoEnLlamas;   // segundos que le quedan ardiendo
     bool derrotado;
+    public float VidaActual => vida;
+    public float VidaMaxima => vidaMaxima;
+    public bool EstaMuerto => derrotado;
+    public bool DanioBloqueado { get; set; }
+    public bool GestionExterna { get; set; }
+    public event System.Action AlMorir;
+
+    public void AplicarDanio(float cantidad)
+    {
+        if(DanioBloqueado || derrotado || float.IsNaN(cantidad) || float.IsInfinity(cantidad) || cantidad<=0) return;
+        vida=Mathf.Max(0,vida-cantidad); barraVida.value=vida;
+        if(vida<=0) Perder();
+    }
+    public void DetenerDanio()
+    {
+        DanioBloqueado=true; tiempoEnLlamas=0;
+        llamasEnVista.Stop(); sonidoQuemadura.Stop();
+    }
  
     void Start()
     {
@@ -35,6 +53,7 @@ public class SaludJugador : MonoBehaviour
     // La llama el fuego en cada cuadro mientras el jugador lo toca.
     public void Prender()
     {
+        if(DanioBloqueado || derrotado) return;
         tiempoEnLlamas = segundosEnLlamas;
     }
  
@@ -43,9 +62,9 @@ public class SaludJugador : MonoBehaviour
         if (derrotado)
         {
             // Con R se vuelve a cargar la escena desde el principio.
-            if (Keyboard.current.rKey.wasPressedThisFrame)
+            if (!GestionExterna && Keyboard.current!=null && Keyboard.current.rKey.wasPressedThisFrame)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             }
             return;
         }
@@ -56,13 +75,8 @@ public class SaludJugador : MonoBehaviour
             tiempoEnLlamas -= Time.deltaTime;
             // Time.deltaTime son los segundos desde el cuadro anterior:
             // multiplicar por él hace que se pierda danoPorSegundo en cada segundo.
-            vida -= danoPorSegundo * Time.deltaTime;
-            barraVida.value = vida;
-            if (vida <= 0f)
-            {
-                Perder();
-                return;
-            }
+            AplicarDanio(danoPorSegundo * Time.deltaTime);
+            if(derrotado) return;
         }
  
         MostrarQuemadura(ardiendo);
@@ -95,13 +109,15 @@ public class SaludJugador : MonoBehaviour
  
     void Perder()
     {
+        if(derrotado) return;
         derrotado = true;
         vida = 0f;
         barraVida.value = 0f;
         controlador.enabled = false;   // ya no se mueve, y su OnDisable libera el ratón
         llamasEnVista.Stop();
         sonidoQuemadura.Stop();
-        mensajeFinal.SetActive(true);
+        mensajeFinal.SetActive(!GestionExterna);
         Debug.Log("El jugador se quemó.");
+        AlMorir?.Invoke();
     }
 }

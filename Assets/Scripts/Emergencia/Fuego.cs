@@ -16,6 +16,17 @@ public class Fuego : MonoBehaviour
  
     bool encendido;
     SaludJugador jugadorDentro;   // el jugador, mientras esté dentro de la zona del fuego
+    public bool EstaEncendido => encendido;
+    public bool PermitirDanio { get; set; }=true;
+    public void ConfigurarIntensidad(float valor) { intensidadLuz=Mathf.Max(0,valor); }
+    public void Apagar()
+    {
+        encendido=false; jugadorDentro=null;
+        llamas.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+        humo.Stop(true,ParticleSystemStopBehavior.StopEmitting);
+        luz.enabled=false; sonido.Stop();
+    }
+    void OnDisable() { jugadorDentro=null; }
  
     void Awake()
     {
@@ -25,6 +36,7 @@ public class Fuego : MonoBehaviour
     // La llama el evento "Al Iniciar Emergencia" del GestorEmergencia.
     public void Encender()
     {
+        if(encendido) return;
         encendido = true;
         llamas.Play();
         humo.Play();
@@ -44,7 +56,7 @@ public class Fuego : MonoBehaviour
         luz.intensity = intensidadLuz * (0.6f + 0.4f * ruido);
  
         // Mientras el jugador siga dentro, lo mantiene en llamas.
-        if (jugadorDentro != null)
+        if (jugadorDentro != null && PermitirDanio)
         {
             jugadorDentro.Prender();
         }

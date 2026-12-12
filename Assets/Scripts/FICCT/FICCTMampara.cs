@@ -42,16 +42,21 @@ namespace FICCT
         }
 
         void OnValidate() { AplicarApertura(); }
+        public void Interactuar()
+        {
+            apertura=apertura==AperturaMampara.TodasCerradas?AperturaMampara.ParIzquierdoAbierto:
+                apertura==AperturaMampara.ParIzquierdoAbierto?AperturaMampara.ParDerechoAbierto:
+                apertura==AperturaMampara.ParDerechoAbierto?AperturaMampara.AmbosParesAbiertos:AperturaMampara.TodasCerradas;
+            AplicarApertura(); Physics.SyncTransforms();
+        }
         void Update()
         {
+            if(FICCT.Jugabilidad.InteraccionFICCT.ControlExclusivo) return;
             if (!Application.isPlaying || Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame) return;
             var cam = Camera.main;
             if (cam == null || !Physics.Raycast(cam.transform.position, cam.transform.forward, out var hit, 2.5f, ~0, QueryTriggerInteraction.Ignore) ||
                 hit.collider.GetComponentInParent<FICCTMampara>() != this) return;
-            apertura = apertura == AperturaMampara.TodasCerradas ? AperturaMampara.ParIzquierdoAbierto :
-                apertura == AperturaMampara.ParIzquierdoAbierto ? AperturaMampara.ParDerechoAbierto :
-                apertura == AperturaMampara.ParDerechoAbierto ? AperturaMampara.AmbosParesAbiertos : AperturaMampara.TodasCerradas;
-            AplicarApertura(); Physics.SyncTransforms();
+            Interactuar();
         }
     }
 }
