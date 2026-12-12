@@ -1,0 +1,22 @@
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEngine.SceneManagement;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var s=SceneManager.GetActiveScene();
+        result.Log("Escena="+s.path+" dirty="+s.isDirty+" Play="+EditorApplication.isPlaying);
+        var p=Object.FindAnyObjectByType<ControladorPrimeraPersona>();
+        var cc=p.GetComponent<CharacterController>(); var cam=p.GetComponentInChildren<Camera>();
+        result.Log("Jugador="+p.transform.position.ToString("F4")+" rot="+p.transform.eulerAngles+" cc="+cc.center+" altura="+cc.height+" radio="+cc.radius+" cam="+cam.enabled+" rect="+cam.rect+" near="+cam.nearClipPlane+" far="+cam.farClipPlane+" mask="+cam.cullingMask);
+        foreach(var c in Physics.OverlapCapsule(p.transform.position+Vector3.up*.4f,p.transform.position+Vector3.up*1.6f,.4f,~0,QueryTriggerInteraction.Ignore))
+            result.Log("Contacto="+c.name+" bounds="+c.bounds+" padre="+c.transform.parent?.name);
+        var so=new SerializedObject(p);
+        foreach(var campo in new[]{"accionMover","accionMirar","accionCorrer"})
+        { var r=(UnityEngine.InputSystem.InputActionReference)so.FindProperty(campo).objectReferenceValue; result.Log(campo+"="+r.action+" bindings="+string.Join(" | ",r.action.bindings.Select(b=>b.effectivePath))); }
+        var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/FICCTJugabilidad/SenalEvacuacion.shadergraph");
+        result.Log("Shader="+shader.name+" soportado="+shader.isSupported+" errores="+ShaderUtil.ShaderHasError(shader));
+    }
+}

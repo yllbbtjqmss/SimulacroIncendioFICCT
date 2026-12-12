@@ -56,7 +56,7 @@ namespace FICCT.Jugabilidad
             }
             else if(grande) { obstaculo.size=new Vector3(1.8f,2.5f,1.8f); obstaculo.center=Vector3.up*1.25f; }
             obstaculo.carving=true; obstaculo.carveOnlyStationary=true;
-            var zona=GetComponent<BoxCollider>(); zona.size=grande?new Vector3(2.5f,2.3f,2.5f):new Vector3(1.2f,1.5f,1.2f);
+            var zona=GetComponent<BoxCollider>(); zona.size=anchoBloqueo>0?new Vector3(anchoBloqueo,2.3f,3):grande?new Vector3(2.5f,2.3f,2.5f):new Vector3(1.2f,1.5f,1.2f);
             zona.center=Vector3.up*(zona.size.y/2);
         }
         void Update()

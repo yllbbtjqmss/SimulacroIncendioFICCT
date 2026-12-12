@@ -1,0 +1,33 @@
+using System;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+using UnityEngine.AI;
+using Unity.AI.Navigation;
+using FICCT.Jugabilidad;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var original=SceneManager.GetActiveScene(); bool dirty=original.isDirty;
+        var escena=EditorSceneManager.OpenScene("Assets/FICCTJugabilidad/Build/FICCT236.unity",OpenSceneMode.Additive);
+        NavMeshSurface surface=null;
+        try
+        {
+            SceneManager.SetActiveScene(escena); var root=escena.GetRootGameObjects()[0];
+            surface=root.GetComponent<NavMeshSurface>(); surface.RemoveData();
+            var p=root.GetComponentInChildren<PartidaFICCT>();
+            foreach(var s in p.salidas) result.Log(s.identificador+" interior="+s.interior.position+" exterior="+s.exterior.position);
+            foreach(var n in p.personas)
+                result.Log(n.identificador+" piso="+n.transform.position.y+" principal="+p.RutaCompleta(n.transform.position,p.salidas[0].interior.position)+" alternativa="+p.RutaCompleta(n.transform.position,p.salidas[1].interior.position)+" encuentro="+p.RutaCompleta(n.transform.position,p.encuentro.position)+" viaPB="+(p.RutaCompleta(n.transform.position,new Vector3(0,.01f,12)) && p.RutaCompleta(new Vector3(0,.01f,12),p.salidas[1].interior.position)));
+            result.Log("Focos grandes:");
+            foreach(var f in p.focos) if(f.grande) result.Log(f.name+" pos="+f.transform.position+" escala="+f.transform.lossyScale+" obstaculo="+f.obstaculo.shape);
+        }
+        finally
+        {
+            if(surface!=null) surface.RemoveData(); EditorSceneManager.CloseScene(escena,true); SceneManager.SetActiveScene(original);
+            if(original.isDirty!=dirty) throw new Exception("Cambio estado escena original.");
+        }
+    }
+}

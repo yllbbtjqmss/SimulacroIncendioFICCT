@@ -82,6 +82,14 @@ namespace FICCT.Editor
                 var original=AssetDatabase.LoadAssetAtPath<Material>("Assets/Materiales/Mat_Humo.mat");
                 var m=new Material(original) { name="Espuma" }; m.SetColor("_BaseColor",Color.white); AssetDatabase.CreateAsset(m,Recursos+"/Espuma.mat");
             }
+            // Recurso de control conocido: referencia explicita para que el
+            // stripping del build no elimine el shader de la prueba GPU.
+            Directory.CreateDirectory(Recursos+"/Resources"); AssetDatabase.Refresh();
+            if(AssetDatabase.LoadAssetAtPath<Material>(Recursos+"/Resources/ControlGPU.mat")==null)
+            {
+                var control=new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name="ControlGPU" };
+                control.SetColor("_BaseColor",Color.cyan); AssetDatabase.CreateAsset(control,Recursos+"/Resources/ControlGPU.mat");
+            }
             CrearExtintorPrefab();
         }
         static void CrearExtintorPrefab()
@@ -176,6 +184,8 @@ namespace FICCT.Editor
             p.emergencia=raiz.GetComponentInChildren<GestorEmergencia>(true); p.humo=p.emergencia.GetComponent<HumoAmbiente>();
             p.luces=p.emergencia.GetComponent<LucesAlarma>(); p.sirena=p.emergencia.GetComponent<AudioSource>();
             p.encuentro=raiz.Find("PuntosNavegacion/PuntoEncuentroVirtual");
+            p.pasoPlantaBaja=Grupo("PasoNavegablePlantaBaja",grupo);
+            p.pasoPlantaBaja.position=Muestrear(raiz.TransformPoint(new Vector3(0,0,12)));
             p.puertas=raiz.GetComponentsInChildren<FICCTPuertaInteractiva>(true); p.mamparas=raiz.GetComponentsInChildren<FICCTMampara>(true);
             if(p.jugador.GetComponent<InteraccionFICCT>()!=null) throw new InvalidOperationException("Interaccion preexistente fuera de instalacion; no se duplicara.");
             p.interaccion=Agregar<InteraccionFICCT>(p.jugador.gameObject,undo); p.interaccion.partida=p;
@@ -316,6 +326,7 @@ namespace FICCT.Editor
                 n.agente=t.GetComponent<NavMeshAgent>(); n.original=t.GetComponent<PersonaEvacuando>(); Referencia(n.original,"puntoEncuentro",p.encuentro);
                 n.velocidadEvacuacion=Mathf.Lerp(1.8f,3.4f,(i%17)/16f); n.actividad=candidates;
                 n.agente.speed=n.velocidadEvacuacion; n.agente.radius=.27f; n.agente.autoRepath=true;
+                n.agente.enabled=false; // Se habilita al iniciar, despues del NavMeshSurface.
                 foreach(var col in t.GetComponentsInChildren<Collider>()) col.isTrigger=true;
                 var color=Color.HSVToRGB((i*.137f)%1,.6f,.8f); if(i>=20 && i<23) color=new Color(1,.35f,.1f);
                 var ropa=MaterialPropio("Ropa_"+(i%8),color); t.Find("Cuerpo").GetComponent<Renderer>().sharedMaterial=ropa;
@@ -386,7 +397,7 @@ namespace FICCT.Editor
             if(p==null) { errors.Add("Falta instalar JugabilidadFICCT."); return errors; }
             Exigir(p.jugador!=null && p.salud!=null && p.camara!=null && p.interaccion!=null,"Jugador/salud/camara/interaccion incompletos.");
             Exigir(p.emergencia!=null && p.humo!=null && p.luces!=null && p.sirena!=null,"Sistemas docentes de emergencia incompletos.");
-            Exigir(p.hud!=null && p.encuentro!=null,"HUD o encuentro ausente.");
+            Exigir(p.hud!=null && p.encuentro!=null && p.pasoPlantaBaja!=null,"HUD, encuentro o paso de navegacion ausente.");
             if(errors.Count>0) return errors;
             if(p.personas==null || p.focos==null || p.salidas==null || p.senales==null)
             { errors.Add("Arrays de configuracion ausentes."); return errors; }

@@ -82,11 +82,15 @@ namespace FICCT.Jugabilidad
             foreach(var f in p.focos) f.crecimiento=5;
             Comprobar("A_inicio",p.salud.VidaActual==100 && p.jugador.enabled && p.Estado==EstadoSimulacro.Normal);
             Comprobar("I_poblacion",p.personas.Length==24 && p.personas.Count(n=>n.tipo==TipoPersonaFICCT.Normal && n.agente.enabled && n.agente.isOnNavMesh)==20);
-            var inicioJugador=p.jugador.transform.position; Tecla(Key.W); yield return new WaitForSeconds(.35f); Tecla(); yield return null;
-            Comprobar("A_movimiento_InputSystem",Vector3.Distance(inicioJugador,p.jugador.transform.position)>.3f);
+            var inicioJugador=p.jugador.transform.position; Tecla(Key.W); yield return new WaitForSeconds(.35f);
+            var entrada=p.jugador.EntradaActual; var colision=p.jugador.UltimaColision; Tecla(); yield return null;
+            Comprobar("A_movimiento_InputSystem",Vector3.Distance(inicioJugador,p.jugador.transform.position)>.3f,
+                "Desde="+inicioJugador.ToString("F4")+" hasta="+p.jugador.transform.position.ToString("F4")+" input="+entrada+" colision="+colision+" forward="+p.jugador.transform.forward);
             Tecla(Key.C); yield return new WaitForSeconds(.5f); Tecla();
             Comprobar("E_agachado_InputSystem",p.jugador.Agachado && p.jugador.GetComponent<CharacterController>().height<1.3f);
             yield return new WaitForSeconds(2);
+            Comprobar("E_incorporarse_al_soltar_C",!p.jugador.Agachado && p.jugador.GetComponent<CharacterController>().height>1.7f,
+                "altura="+p.jugador.GetComponent<CharacterController>().height);
             Comprobar("J_actividad_previa",p.personas.Count(n=>n.tipo==TipoPersonaFICCT.Normal && n.DistanciaRecorrida>.1f)>=4,
                 "NPC con movimiento="+p.personas.Count(n=>n.DistanciaRecorrida>.1f));
             var recogible=p.GetComponentsInChildren<ObjetivoFICCT>().First(o=>o.tipo==TipoObjetivoFICCT.Extintor);
@@ -120,8 +124,10 @@ namespace FICCT.Jugabilidad
             Comprobar("H_luces",p.luces.Activas && luces.Where(l=>l.type!=LightType.Directional).All(l=>!l.enabled) &&
                 p.emergencia.GetComponentsInChildren<Light>().Any(l=>l.enabled));
             p.jugador.enabled=true;
-            yield return new WaitForSeconds(2);
-            Comprobar("K_evacuacion",p.personas.Count(n=>n.tipo==TipoPersonaFICCT.Normal && (n.agente.hasPath || n.ASalvo))>=16);
+            espera=Time.time+6;
+            while(p.personas.Count(n=>n.tipo==TipoPersonaFICCT.Normal && (n.ASalvo || (n.SalidaElegida>=0 && n.agente.hasPath)))<16 && Time.time<espera) yield return null;
+            Comprobar("K_evacuacion",p.personas.Count(n=>n.tipo==TipoPersonaFICCT.Normal && (n.ASalvo || (n.SalidaElegida>=0 && n.agente.hasPath)))>=16,
+                string.Join(" | ",p.personas.Where(n=>n.tipo==TipoPersonaFICCT.Normal).Select(n=>n.identificador+":"+(n.ASalvo?"seguro":n.agente.pathStatus.ToString()))));
             Comprobar("L_variacion",p.personas.Select(n=>n.velocidadEvacuacion).Distinct().Count()>4 && p.personas.Where(n=>n.tipo==TipoPersonaFICCT.Normal).Select(n=>n.SalidaElegida).Distinct().Count()>1);
             var grande=p.focos.First(f=>f.grande && !f.esBloqueo);
             espera=Time.time+15; while(!grande.Activo && Time.time<espera) yield return null;
@@ -133,7 +139,11 @@ namespace FICCT.Jugabilidad
             Comprobar("V_dos_salidas",p.salidas.All(s=>p.RutaCompleta(s.interior.position,s.exterior.position)));
             float largoAntes=Largo(p.salidas[0].interior.position,p.salidas[0].exterior.position);
             int recalcAntes=p.personas.Sum(n=>n.Recalculos);
-            bool bloqueo=p.IntentarBloqueo(); yield return new WaitForSeconds(2.5f);
+            bool bloqueo=false; espera=Time.time+60; var rechazos=new HashSet<string>();
+            while(!bloqueo && Time.time<espera)
+            { bloqueo=p.IntentarBloqueo(); if(!bloqueo) { rechazos.Add(p.MotivoBloqueo); yield return new WaitForSeconds(1); } }
+            Comprobar("S_bloqueo_seguro_reintentos",bloqueo,string.Join(" | ",rechazos));
+            yield return new WaitForSeconds(2.5f);
             float largoDespues=Largo(p.salidas[0].interior.position,p.salidas[0].exterior.position);
             Comprobar("S_carving_REAL",bloqueo && (float.IsInfinity(largoDespues) || largoDespues>largoAntes+10),"Longitud antes="+largoAntes+" despues="+largoDespues);
             Comprobar("T_ruta_alternativa",p.RutaCompleta(p.salidas[1].interior.position,p.encuentro.position) &&
@@ -141,21 +151,31 @@ namespace FICCT.Jugabilidad
             Comprobar("U_estados_independientes",p.senales[0].Estado==2 && p.senales[1].Estado==1);
             // Render real: el grafo debe producir colores distintos, no solo cambiar un float.
             var cam=p.camara; int mascara=cam.cullingMask; var target=cam.targetTexture;
-            var rt=new RenderTexture(32,32,16); rt.Create(); cam.targetTexture=rt; cam.cullingMask=1<<30;
+            bool controladorActivo=p.jugador.enabled; p.jugador.enabled=false;
+            var rt=new RenderTexture(32,32,24); rt.Create(); cam.targetTexture=rt; cam.cullingMask=1<<30;
             var cubo=GameObject.CreatePrimitive(PrimitiveType.Cube); cubo.layer=30; cubo.transform.position=cam.transform.position+cam.transform.forward*2;
             var mat=new Material(p.senales[0].soporte.sharedMaterial); cubo.GetComponent<Renderer>().sharedMaterial=mat;
             var canvas=p.hud.GetComponentInParent<Canvas>(); canvas.enabled=false;
+            // Control conocido: distingue un fallo de la sonda de uno del Shader Graph.
+            var control=new Material(Resources.Load<Material>("ControlGPU"));
+            cubo.GetComponent<Renderer>().sharedMaterial=control;
+            var request=new UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest { destination=rt };
+            UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(cam,request);
+            var pixelControl=LeerPixel(rt);
+            Comprobar("U_control_render_GPU",pixelControl.g>.4f && pixelControl.b>.4f && pixelControl.r<.3f,pixelControl.ToString());
+            cubo.GetComponent<Renderer>().sharedMaterial=mat;
             Color[] colores=new Color[3];
             for(int estado=0;estado<3;estado++)
             {
                 mat.SetFloat("_Estado",estado);
                 for(int frame=0;frame<8;frame++) yield return null;
-                var previo=RenderTexture.active; RenderTexture.active=rt; var tex=new Texture2D(32,32,TextureFormat.RGB24,false);
-                tex.ReadPixels(new Rect(0,0,32,32),0,0); tex.Apply(); colores[estado]=tex.GetPixel(16,16); Destroy(tex); RenderTexture.active=previo;
+                UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(cam,request);
+                colores[estado]=LeerPixel(rt);
             }
             Comprobar("U_ShaderGraph_GPU",colores[0].g>colores[0].r && colores[1].g>colores[0].g && colores[2].r>colores[2].g,
                 string.Join(" | ",colores.Select(c=>c.ToString())));
-            cam.targetTexture=target; cam.cullingMask=mascara; canvas.enabled=true; Destroy(cubo); Destroy(mat); rt.Release(); Destroy(rt);
+            cam.targetTexture=target; cam.cullingMask=mascara; canvas.enabled=true; p.jugador.enabled=controladorActivo;
+            Destroy(cubo); Destroy(control); Destroy(mat); rt.Release(); Destroy(rt);
             var des=p.personas.Single(n=>n.tipo==TipoPersonaFICCT.Desorientada);
             PrepararInteraccion(p,des.transform.position+Vector3.up,des.transform.position-Vector3.forward*2);
             Tecla(Key.E); yield return null; yield return null; Tecla(); yield return null;
@@ -183,6 +203,7 @@ namespace FICCT.Jugabilidad
             Comprobar("W_llegadas_unicas",p.Evacuados==evacuados);
             float final=p.Tiempo; p.salud.AplicarDanio(1000); yield return new WaitForSeconds(.2f);
             Comprobar("Z_resultados_congelados",p.Tiempo==final && p.Estado==EstadoSimulacro.Victoria);
+            Comprobar("Z_interaccion_exclusiva_final",InteraccionFICCT.ControlExclusivo && !p.interaccion.enabled);
             Tecla(Key.R); yield return null; yield return null; Tecla();
             yield return new WaitForSeconds(.8f); p=Partida();
             Comprobar("AA_reinicio_victoria_R",p!=null && p.Estado==EstadoSimulacro.Normal && p.salud.VidaActual==100 && p.Rescatados==0 && !p.HayAlarma && !p.PulsadorCompletado && !p.interaccion.Equipado && Time.timeScale==1);
@@ -191,6 +212,10 @@ namespace FICCT.Jugabilidad
             var boton=p.hud.panelResultados.GetComponentsInChildren<Button>().First(); boton.onClick.Invoke();
             yield return new WaitForSeconds(.8f); p=Partida();
             Comprobar("AA_reinicio_derrota_boton",p.Estado==EstadoSimulacro.Normal && p.salud.VidaActual==100 && p.personas.All(n=>!n.ASalvo && !n.Ayudada));
+            p.inicioIncendio=.05f; p.alarmaAutomatica=.2f; yield return new WaitForSeconds(.65f);
+            Comprobar("F_alarma_automatica_sin_mision",p.HayAlarma && !p.PulsadorCompletado && p.sirena.isPlaying);
+            p.ActivarAlarma(true);
+            Comprobar("F_mision_despues_de_automatica",p.PulsadorCompletado);
             p.salud.AplicarDanio(1000); yield return null;
             Comprobar("Z_derrota_salud",p.Estado==EstadoSimulacro.Derrota && p.salud.EstaMuerto);
             Comprobar("AB_sin_excepciones",informe.errores.Count==0,string.Join("\n",informe.errores));
@@ -200,6 +225,11 @@ namespace FICCT.Jugabilidad
             var path=new NavMeshPath();
             if(!NavMesh.CalculatePath(a,b,NavMesh.AllAreas,path) || path.status!=NavMeshPathStatus.PathComplete) return float.PositiveInfinity;
             float d=0; for(int i=1;i<path.corners.Length;i++) d+=Vector3.Distance(path.corners[i-1],path.corners[i]); return d;
+        }
+        static Color LeerPixel(RenderTexture rt)
+        {
+            var previo=RenderTexture.active; RenderTexture.active=rt; var tex=new Texture2D(32,32,TextureFormat.RGB24,false);
+            tex.ReadPixels(new Rect(0,0,32,32),0,0); tex.Apply(); var c=tex.GetPixel(16,16); Destroy(tex); RenderTexture.active=previo; return c;
         }
         void Finalizar()
         {

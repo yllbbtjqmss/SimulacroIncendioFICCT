@@ -1,0 +1,45 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var original=SceneManager.GetActiveScene(); bool dirty=original.isDirty;
+        var escena=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+        RenderTexture rt=null; Texture2D tex=null; Material mat=null;
+        try
+        {
+            var cam=new GameObject("CamaraPruebaGPU").AddComponent<Camera>(); cam.transform.position=new Vector3(5000,0,0);
+            cam.cullingMask=1<<30; cam.clearFlags=CameraClearFlags.SolidColor; cam.backgroundColor=Color.magenta;
+            var cubo=GameObject.CreatePrimitive(PrimitiveType.Cube); cubo.layer=30; cubo.transform.position=new Vector3(5000,0,2);
+            rt=new RenderTexture(64,64,24); rt.Create();
+            tex=new Texture2D(64,64,TextureFormat.RGB24,false);
+            var request=new UniversalRenderPipeline.SingleCameraRequest { destination=rt };
+            mat=new Material(AssetDatabase.LoadAssetAtPath<Material>("Assets/FICCTJugabilidad/SenalEvacuacion.mat"));
+            cubo.GetComponent<Renderer>().sharedMaterial=mat;
+            RenderPipeline.SubmitRenderRequest(cam,request); // Inicializar renderer/compilacion previa a medir.
+            for(int estado=0;estado<3;estado++)
+            {
+                mat.SetFloat("_Estado",estado); RenderPipeline.SubmitRenderRequest(cam,request);
+                var previa=RenderTexture.active; RenderTexture.active=rt;
+                tex.ReadPixels(new Rect(0,0,64,64),0,0); tex.Apply(); RenderTexture.active=previa;
+                result.Log("Estado="+estado+" pixel="+tex.GetPixel(32,32));
+                Directory.CreateDirectory("Respaldos/Jugabilidad_GPU"); File.WriteAllBytes("Respaldos/Jugabilidad_GPU/Estado_"+estado+".png",tex.EncodeToPNG());
+            }
+        }
+        finally
+        {
+            if(rt!=null) { rt.Release(); UnityEngine.Object.DestroyImmediate(rt); }
+            if(tex!=null) UnityEngine.Object.DestroyImmediate(tex);
+            if(mat!=null) UnityEngine.Object.DestroyImmediate(mat);
+            EditorSceneManager.CloseScene(escena,true); SceneManager.SetActiveScene(original);
+            if(original.isDirty!=dirty) throw new Exception("Estado de escena original cambio durante prueba GPU.");
+        }
+    }
+}

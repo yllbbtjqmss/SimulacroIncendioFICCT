@@ -22,6 +22,7 @@ namespace FICCT.Jugabilidad
         public InteraccionFICCT interaccion;
         public HUDFICCT hud;
         public Transform encuentro;
+        public Transform pasoPlantaBaja;
         public FocoIncendioFICCT[] focos=Array.Empty<FocoIncendioFICCT>();
         public PersonaSimulacroFICCT[] personas=Array.Empty<PersonaSimulacroFICCT>();
         public SalidaFICCT[] salidas=Array.Empty<SalidaFICCT>();
@@ -52,7 +53,9 @@ namespace FICCT.Jugabilidad
         public string Notificacion { get; private set; }
         public string MotivoFinal { get; private set; }
         public int CambiosRuta { get; private set; }
-        float relojNormal,relojAlarma,proximaPropagacion,notificacionHasta,revisionPuertas;
+        public string MotivoBloqueo { get; private set; }
+        float inicioBloqueoReal;
+        float relojNormal,relojAlarma,proximaPropagacion,notificacionHasta,revisionPuertas,proximoIntentoBloqueo;
         bool bloqueoIntentado,bloqueoRetirado;
         readonly HashSet<string> rescatados=new HashSet<string>();
         readonly HashSet<string> evacuados=new HashSet<string>();
@@ -97,8 +100,9 @@ namespace FICCT.Jugabilidad
             if(HayAlarma)
             {
                 relojAlarma+=Time.deltaTime;
-                if(bloqueoAutomatico && !bloqueoIntentado && relojAlarma>=demoraBloqueo) IntentarBloqueo();
-                if(bloqueoIntentado && !bloqueoRetirado && relojAlarma>=demoraBloqueo+duracionBloqueo) RetirarBloqueo();
+                if(bloqueoAutomatico && !bloqueoIntentado && relojAlarma>=demoraBloqueo && Time.time>=proximoIntentoBloqueo)
+                { proximoIntentoBloqueo=Time.time+1; IntentarBloqueo(); }
+                if(bloqueoIntentado && !bloqueoRetirado && relojAlarma>=inicioBloqueoReal+duracionBloqueo) RetirarBloqueo();
                 revisionPuertas-=Time.deltaTime;
                 if(revisionPuertas<=0) { revisionPuertas=0.6f; AbrirPuertasDeEvacuacion(); }
             }
@@ -130,10 +134,15 @@ namespace FICCT.Jugabilidad
         void Propagar()
         {
             int activos=0; foreach(var f in focos) if(f.Activo) activos++;
-            if(activos>=maximoFocos) return;
+            if(activos>=maximoFocos-1) return; // Reservar un cupo para el bloqueo controlado.
             foreach(var f in focos)
                 if(!f.esBloqueo && !f.Usado && Vector3.Distance(f.transform.position,jugador.transform.position)>3)
-                { f.Encender(); Notificar("El incendio se ha extendido. Busca una zona segura.",4); break; }
+                {
+                    bool ocupado=false;
+                    foreach(var n in personas) if(!n.ASalvo && Vector3.Distance(f.transform.position,n.transform.position)<2.4f) { ocupado=true; break; }
+                    if(ocupado) continue;
+                    f.Encender(); Notificar("El incendio se ha extendido. Busca una zona segura.",4); break;
+                }
         }
         public void AplicarExposicionHumo(float dt)
         {
@@ -153,12 +162,22 @@ namespace FICCT.Jugabilidad
         }
         public bool IntentarBloqueo()
         {
-            if(!HayAlarma || Finalizada || salidas.Length<2 || bloqueoIntentado) return false;
+            bool Posponer(string motivo) { MotivoBloqueo=motivo; return false; }
+            if(!HayAlarma || Finalizada || salidas.Length<2 || bloqueoIntentado) return Posponer("Estado no apto o bloqueo ya aplicado.");
+            int activos=0; foreach(var f in focos) if(f.Activo) activos++;
+            if(activos>=maximoFocos) return Posponer("Limite de focos activos.");
+            foreach(var f in focos) if(f.esBloqueo)
+            {
+                bool EnFranja(Vector3 pos) => Mathf.Abs(pos.y-f.transform.position.y)<2 && Mathf.Abs(pos.z-f.transform.position.z)<2.1f && Mathf.Abs(pos.x-f.transform.position.x)<f.anchoBloqueo/2+.4f;
+                if(EnFranja(jugador.transform.position)) return Posponer("Jugador dentro del volumen de Carve.");
+                foreach(var n in personas) if(!n.ASalvo && EnFranja(n.transform.position)) return Posponer(n.identificador+" dentro del volumen de Carve.");
+            }
             if(!RutaCompleta(salidas[1].interior.position,encuentro.position))
-            { Notificar("Bloqueo pospuesto: se conserva una salida segura.",4); return false; }
+            { Notificar("Bloqueo pospuesto: se conserva una salida segura.",4); return Posponer("Salida alternativa sin ruta al encuentro."); }
             foreach(var p in personas)
-                if(!p.ASalvo && !RutaCompleta(p.transform.position,salidas[1].interior.position)) return false;
-            bloqueoIntentado=true; salidas[0].bloqueada=true;
+                if(!p.ASalvo && !(p.FueraDelEdificio?p.TieneRutaHacia(encuentro.position):p.RutaHaciaSalidaDisponible(salidas[1])))
+                    return Posponer(p.identificador+" sin ruta alternativa desde "+p.transform.position.ToString("F3")+" onMesh="+p.agente.isOnNavMesh+" onLink="+p.agente.isOnOffMeshLink);
+            bloqueoIntentado=true; inicioBloqueoReal=relojAlarma; salidas[0].bloqueada=true; MotivoBloqueo="Aplicado";
             foreach(var f in focos) if(f.esBloqueo) { f.Encender(); break; }
             foreach(var p in personas) p.SolicitarRecalculo();
             foreach(var s in senales) s.ActualizarEstado();

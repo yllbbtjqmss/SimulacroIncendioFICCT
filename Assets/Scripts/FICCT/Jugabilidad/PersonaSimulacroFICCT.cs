@@ -20,6 +20,8 @@ namespace FICCT.Jugabilidad
         public int Recalculos { get; private set; }
         public int SalidaElegida { get; private set; }=-1;
         public float DistanciaRecorrida { get; private set; }
+        public bool FueraDelEdificio => evacua && fase>=2;
+        bool RequierePasoPB => partida.pasoPlantaBaja!=null && transform.position.y>partida.pasoPlantaBaja.position.y+1;
         public bool PuedeAyudarse => partida!=null && partida.HayAlarma && !partida.Finalizada && !Ayudada && !ASalvo && tipo!=TipoPersonaFICCT.Normal;
         PartidaFICCT partida;
         float revision,pausa;
@@ -31,6 +33,9 @@ namespace FICCT.Jugabilidad
         public void Inicializar(PartidaFICCT p)
         {
             partida=p; anterior=transform.position; revision=0.1f+indice*0.035f;
+            // Start ocurre despues de OnEnable del NavMeshSurface existente.
+            // Evita intentar registrar agentes antes de que se carguen sus datos.
+            agente.enabled=true;
             agente.autoRepath=true; agente.autoTraverseOffMeshLink=true;
             agente.speed=tipo==TipoPersonaFICCT.Normal?1+0.15f*(indice%5):0.9f;
             agente.avoidancePriority=20+indice*2; agente.stoppingDistance=0.35f;
@@ -88,30 +93,38 @@ namespace FICCT.Jugabilidad
             var deseado=jugador.position-jugador.forward*(1.3f+(indice%3)*0.45f)+jugador.right*((indice%3-1)*0.7f);
             agente.stoppingDistance=0.7f;
             if(Vector3.Distance(transform.position,jugador.position)<1.6f) { agente.isStopped=true; return; }
-            AsignarDestino(deseado);
+            if(!AsignarDestino(deseado) && RequierePasoPB) AsignarDestino(partida.pasoPlantaBaja.position);
         }
-        public void SolicitarRecalculo() { fase=0; revision=0.65f+indice*0.025f; SalidaElegida=-1; }
+        public void SolicitarRecalculo()
+        {
+            revision=0.65f+indice*0.025f;
+            // Quien ya cruzo una salida no debe volver a entrar al edificio.
+            if(evacua && fase>=2) return;
+            fase=0; SalidaElegida=-1;
+        }
         public bool ElegirRuta()
         {
             Recalculos++;
             for(int intento=0;intento<partida.salidas.Length;intento++)
             {
                 int i=(indice+intento)%partida.salidas.Length; var salida=partida.salidas[i];
-                if(salida.bloqueada || !partida.RutaCompleta(transform.position,salida.interior.position) ||
+                if(salida.bloqueada || !RutaHaciaSalidaDisponible(salida) ||
                     !partida.RutaCompleta(salida.interior.position,salida.exterior.position) || !partida.RutaCompleta(salida.exterior.position,partida.encuentro.position)) continue;
-                SalidaElegida=i; fase=0; return AsignarDestino(salida.interior.position);
+                SalidaElegida=i; fase=RequierePasoPB?-1:0;
+                return AsignarDestino(fase<0?partida.pasoPlantaBaja.position:salida.interior.position);
             }
             agente.isStopped=true; return false;
         }
         void AvanzarEvacuacion()
         {
             if(agente.pathPending) return;
-            if(SalidaElegida<0 || partida.salidas[SalidaElegida].bloqueada || agente.pathStatus==NavMeshPathStatus.PathPartial || agente.pathStatus==NavMeshPathStatus.PathInvalid)
+            if(SalidaElegida<0 || (fase<2 && partida.salidas[SalidaElegida].bloqueada) || agente.pathStatus==NavMeshPathStatus.PathPartial || agente.pathStatus==NavMeshPathStatus.PathInvalid)
             { ElegirRuta(); return; }
             if(!agente.hasPath || agente.remainingDistance<0.8f)
             {
                 fase++;
-                if(fase==1) AsignarDestino(partida.salidas[SalidaElegida].exterior.position);
+                if(fase==0) AsignarDestino(partida.salidas[SalidaElegida].interior.position);
+                else if(fase==1) AsignarDestino(partida.salidas[SalidaElegida].exterior.position);
                 else
                 {
                     var offset=new Vector3((indice%5-2)*0.75f,0,(indice/5-2)*0.7f);
@@ -126,6 +139,25 @@ namespace FICCT.Jugabilidad
             if(!agente.CalculatePath(hit.position,path) || path.status!=NavMeshPathStatus.PathComplete) return false;
             agente.isStopped=false;
             return original.EvacuarHacia(hit.position);
+        }
+        public bool TieneRutaHacia(Vector3 destino)
+        {
+            if(!agente.enabled || !agente.isOnNavMesh || !NavMesh.SamplePosition(destino,out var hit,.8f,agente.areaMask)) return false;
+            // Usar el poligono nativo del agente evita reproyectarlo a otro
+            // tramo/piso al consultar una escalera. No altera su destino.
+            if(agente.isOnOffMeshLink)
+                return partida.RutaCompleta(agente.currentOffMeshLinkData.endPos,hit.position);
+            if(path==null) path=new NavMeshPath();
+            return agente.CalculatePath(hit.position,path) && path.status==NavMeshPathStatus.PathComplete;
+        }
+        public bool RutaHaciaSalidaDisponible(SalidaFICCT salida)
+        {
+            // Las consultas largas entre plantas y el extremo norte exceden
+            // la consulta completa del NavMesh existente. Validar y RECORRER
+            // ambos tramos reales, no aceptar un PathPartial ni saltar al NPC.
+            return RequierePasoPB?
+                TieneRutaHacia(partida.pasoPlantaBaja.position) && partida.RutaCompleta(partida.pasoPlantaBaja.position,salida.interior.position):
+                TieneRutaHacia(salida.interior.position);
         }
         public void PonerASalvo()
         {

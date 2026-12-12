@@ -47,7 +47,12 @@ namespace FICCT.Editor
                     throw new InvalidOperationException("La segunda instalacion no fue idempotente.");
                 var errores=InstaladorJugabilidadFICCT.Validar(partida);
                 foreach(var npc in partida.personas)
+                {
                     if(!partida.RutaCompleta(npc.transform.position,partida.encuentro.position)) errores.Add("NPC sin ruta: "+npc.identificador);
+                    if(!partida.RutaCompleta(npc.transform.position,partida.pasoPlantaBaja.position)) errores.Add("NPC sin tramo a PB: "+npc.identificador);
+                }
+                foreach(var salida in partida.salidas)
+                    if(!partida.RutaCompleta(partida.pasoPlantaBaja.position,salida.interior.position)) errores.Add("Paso PB sin tramo a salida: "+salida.identificador);
                 if(firma!=InstaladorJugabilidadFICCT.FirmaArquitectura(clon)) errores.Add("Arquitectura del candidato alterada.");
                 errores.AddRange(erroresNativos);
                 if(errores.Count>0) throw new InvalidOperationException(string.Join("\n",errores));

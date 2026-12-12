@@ -16,6 +16,8 @@ public class ControladorPrimeraPersona : MonoBehaviour
     [SerializeField] float velocidadAgachado=1.6f;
     [SerializeField] float rapidezAgachado=4;
     public bool Agachado { get; private set; }
+    public Vector2 EntradaActual { get; private set; }
+    public CollisionFlags UltimaColision { get; private set; }
     float alturaNormal;
     Vector3 camaraNormal;
 
@@ -35,6 +37,9 @@ public class ControladorPrimeraPersona : MonoBehaviour
     void Awake()
     {
         controlador = GetComponent<CharacterController>();
+        // A FPS altos el desplazamiento por frame puede ser < 1 mm.
+        // No descartarlo: la velocidad debe ser independiente del framerate.
+        controlador.minMoveDistance=0;
         alturaNormal=controlador.height; camaraNormal=camara.localPosition;
     }
 
@@ -74,6 +79,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
     void Mover()
     {
         Vector2 entrada = accionMover.action.ReadValue<Vector2>();
+        EntradaActual=entrada;
         float velocidad = Agachado?velocidadAgachado:accionCorrer.action.IsPressed() ? velocidadCorrer : velocidadCaminar;
 
         // Convierte la tecla pulsada en una dirección según hacia dónde mira el jugador.
@@ -88,7 +94,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
         velocidadVertical += gravedad * Time.deltaTime;
         movimiento.y = velocidadVertical;
 
-        controlador.Move(movimiento * Time.deltaTime);
+        UltimaColision=controlador.Move(movimiento * Time.deltaTime);
     }
 
     // CharacterController impide mover al jugador directamente: se apaga, se mueve y se enciende.
@@ -108,7 +114,9 @@ public class ControladorPrimeraPersona : MonoBehaviour
         if(!solicitado && controlador.height<alturaNormal-0.01f)
         {
             float r=controlador.radius*0.98f;
-            var a=transform.position+Vector3.up*(r+0.03f);
+            // Comprobar solo el volumen NUEVO sobre la cabeza agachada.
+            // No confundir el contacto/skinWidth con el suelo con un techo.
+            var a=transform.position+Vector3.up*Mathf.Max(r+0.05f,controlador.height-r);
             var b=transform.position+Vector3.up*(alturaNormal-r);
             foreach(var c in Physics.OverlapCapsule(a,b,r,~0,QueryTriggerInteraction.Ignore))
                 if(!c.transform.IsChildOf(transform)) { bloqueado=true; break; }

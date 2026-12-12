@@ -29,7 +29,8 @@ namespace FICCT.Jugabilidad
             if(accionInteractuar!=null) accionInteractuar.action.Enable();
             if(accionDescargar!=null) accionDescargar.action.Enable();
         }
-        void OnDisable() { ControlExclusivo=false; DetenerDescarga(); Contexto=""; }
+        void OnDisable() { ControlExclusivo=partida!=null && partida.Finalizada; DetenerDescarga(); Contexto=""; }
+        void OnDestroy() { ControlExclusivo=false; }
         void Update()
         {
             if(partida.Finalizada || partida.Pausada) { DetenerDescarga(); return; }
@@ -97,6 +98,7 @@ namespace FICCT.Jugabilidad
             espuma=go.AddComponent<ParticleSystem>();
             var main=espuma.main; main.playOnAwake=false; main.loop=true; main.startLifetime=0.35f; main.startSpeed=10; main.startSize=0.1f;
             main.startColor=new Color(1,1,1,0.8f); main.maxParticles=300; main.simulationSpace=ParticleSystemSimulationSpace.World;
+            main.scalingMode=ParticleSystemScalingMode.Shape; // La escala de la boquilla no reduce velocidad/alcance de la espuma.
             var em=espuma.emission; em.rateOverTime=100;
             var shape=espuma.shape; shape.shapeType=ParticleSystemShapeType.Cone; shape.angle=8; shape.radius=0.025f;
             var renderer=espuma.GetComponent<ParticleSystemRenderer>(); renderer.sharedMaterial=materialEspuma; renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
