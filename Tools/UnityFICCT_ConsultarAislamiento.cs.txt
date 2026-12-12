@@ -1,0 +1,22 @@
+using System;
+using UnityEngine;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var original=SceneManager.GetActiveScene();
+        var temporal=EditorSceneManager.NewPreviewScene();
+        try
+        {
+            result.Log("Preview fisica propia="+(temporal.GetPhysicsScene()!=original.GetPhysicsScene()));
+        }
+        finally
+        {
+            SceneManager.SetActiveScene(original);
+            EditorSceneManager.ClosePreviewScene(temporal);
+        }
+    }
+}

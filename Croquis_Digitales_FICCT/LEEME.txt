@@ -1,0 +1,11 @@
+CROQUIS DIGITALES – FICCT
+Los PNG y SVG son esquemas redibujados, no planos a escala.
+Orientación: frente abajo, fondo arriba, plaza izquierda, parqueo derecha (mirando desde entrada).
+P1: numeración corregida 11–17; sin mampara académica, sí acceso de vidrio a terraza.
+P2–P4: mamparas académicas con cuatro hojas; acceso frontal vidriado.
+P2 y P3: cuatro oficinas frontales; ubicación exacta de accesos individuales no indicada en los croquis.
+P4: auditorio frontal, acceso directo de vidrio; asientos hacia derecha, sin pasillo central añadido. Atril a izquierda y mesa con sillas blancas a derecha mirando el escenario. Cantidad de símbolos de asientos ilustrativa.
+PB: abertura izquierda localizada entre recinto posterior y comedor; galería derecha abierta hacia parqueo.
+Puertas de espacios desconocidos cerradas. Medidas, mobiliario y subdivisiones no confirmadas no deben considerarse reales. Mantener circulación y seguridad del simulador.
+
+Corrección definitiva PB: la sala de docentes termina en la línea negra; el banco frontal izquierdo está fuera de la sala, en la zona abierta de circulación. Usar 00_Planta_Baja.png corregido como referencia; se omite el SVG anterior de PB para evitar contradicciones.

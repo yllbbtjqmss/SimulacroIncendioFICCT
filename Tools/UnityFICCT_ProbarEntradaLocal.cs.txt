@@ -1,0 +1,11 @@
+using FICCT.Editor;
+
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        string informe=ReconstruccionDefinitivaFICCT.ProbarAislado(true);
+        result.Log(informe);
+        if(!informe.StartsWith("EXITO NATIVO AISLADO")) throw new System.InvalidOperationException(informe);
+    }
+}

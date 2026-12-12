@@ -1,0 +1,15 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEditor.SceneManagement;
+
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var s=SceneManager.GetActiveScene();
+        bool antes=s.isDirty;
+        // SaveAsCopy conserva la escena abierta y NO guarda sobre su archivo.
+        bool copia=EditorSceneManager.SaveScene(s,"Respaldos/SanitariosCroquis_Antes_20261212_002129/EstadoAbierto_TrasPruebas.unity",true);
+        result.Log("Copia de recuperacion="+copia+"; ruta original="+s.path+"; dirty antes="+antes+"; despues="+s.isDirty);
+    }
+}

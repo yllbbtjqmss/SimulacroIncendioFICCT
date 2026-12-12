@@ -1,0 +1,17 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEngine.SceneManagement;
+
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        result.Log("Unity="+Application.unityVersion+"; proyecto="+Application.dataPath+
+            "; Play="+EditorApplication.isPlaying+"; compilando="+EditorApplication.isCompiling);
+        for(int i=0;i<SceneManager.sceneCount;i++)
+        {
+            var s=SceneManager.GetSceneAt(i);
+            result.Log("Escena="+s.path+"; dirty="+s.isDirty+"; raices="+s.rootCount);
+        }
+    }
+}

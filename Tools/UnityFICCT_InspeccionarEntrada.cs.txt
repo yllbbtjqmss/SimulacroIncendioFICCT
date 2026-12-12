@@ -1,0 +1,26 @@
+using UnityEngine;
+using FICCT;
+using UnityEditor.SceneManagement;
+
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var escena=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        if(!EditorSceneManager.SaveScene(escena,"Respaldos/EntradaTerraza_Antes_20261212_041002/EscenaAbierta_TrasPruebas.unity",true))
+            throw new System.InvalidOperationException("No se pudo crear copia de recuperacion.");
+        result.Log("Copia de recuperacion guardada SIN sobrescribir escena abierta; dirty="+escena.isDirty);
+        var raiz=GameObject.Find("FICCT236").transform;
+        var edificio=raiz.Find("Edificio");
+        result.Log("Version="+edificio.GetComponent<FICCTEdificioDefinitivo>().version);
+        foreach(var c in edificio.Find("PlantaBaja/ParedesCompartidas").GetComponentsInChildren<BoxCollider>())
+            if(c.bounds.min.z<14) result.Log("PB "+c.name+" centro="+c.bounds.center.ToString("F6")+" size="+c.bounds.size.ToString("F6"));
+        foreach(var a in edificio.GetComponentsInChildren<FICCTAmbienteDefinitivo>())
+            if(a.identificador=="SalaDocentes" || a.identificador=="TerrazaFrontal") result.Log(a.identificador+" planta="+a.planta);
+        foreach(var t in edificio.Find("Piso_1/Estructura").GetComponentsInChildren<Transform>())
+            if(t.name=="Losa" || t.name=="Techo") result.Log("P1 "+t.name+" pos="+t.position.ToString("F6")+" size="+t.localScale.ToString("F6"));
+        foreach(var t in edificio.Find("Piso_1/TerrazaFrontal").GetComponentsInChildren<Transform>())
+            if(t.name.StartsWith("Banco") || t.name.StartsWith("Mesa") || t.name.StartsWith("Pizarra") || t.name=="BarreraBaranda")
+                result.Log("Terraza "+t.name+" pos="+t.position.ToString("F6")+" size="+t.localScale.ToString("F6"));
+    }
+}

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e1595ef06fb7743851323a00080902, type: 3}
+  m_Name: Configuracion
+  m_EditorClassIdentifier: Assembly-CSharp::FICCT.FICCTConfiguracion
+  versionDefinitiva: 1
+  anchoAula: 8
+  largoAula: 10
+  alturaInterior: 3.2
+  separacionPisos: 3.5
+  grosorPared: 0.2
+  anchoPasillo: 3
+  anchoPuerta: 1.1
+  altoPuerta: 2.15
+  sillasPorMesa: 3
+  posicionAuditorio: {x: -24, y: 0, z: 40}
+  giroAuditorio: 0
+  pisoInicialJugador: 4
+  hornearNavMeshAlGenerar: 0
+  anchoHojaMampara: 0.85
+  alturaHojaMampara: 2.15
+  anguloMampara: 90
+  profundidadOficinaLateral: 3.4
+  anchoOficinaLateral: 3.2
+  filasAuditorio: 10
+  columnasAuditorio: 8
+  separacionAsientosAuditorio: 0.78
+  separacionFilasAuditorio: 1.05
+  alturaTarimaAuditorio: 0.18
+  anchoRectangulo: 24.8
+  fondoSectorFrontal: 14
+  fondoHallDefinitivo: 14
+  moduloAcademico: 12.5
+  fondoServiciosPosteriores: 8
+  alturaDefinitiva: 3.4
+  entrepisoDefinitivo: 3.8
+  pasoFilasSalon: 1.45
+  pasoPupitresSalon: 0.9
+  puertasOficinasFrontalesDeVidrio: 1
