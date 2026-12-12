@@ -1,0 +1,5 @@
+using FICCT.Editor;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result) { result.Log(PruebasJugabilidadFICCT.PrepararCopia()); }
+}

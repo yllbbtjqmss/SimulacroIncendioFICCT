@@ -144,3 +144,7 @@ crashlytics-build.properties
 __pycache__/
 *.pyc
 .DS_Store
+
+# Copia integrada regenerable para build; la escena fuente se conserva en Scenes.
+/Assets/FICCTJugabilidad/Build/
+/Assets/FICCTJugabilidad/Build.meta
