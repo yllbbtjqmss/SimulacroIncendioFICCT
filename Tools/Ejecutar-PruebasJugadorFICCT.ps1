@@ -1,4 +1,4 @@
-param([string]$Proyecto=(Split-Path $PSScriptRoot -Parent),[int]$TimeoutSegundos=380,[string]$Ejecutable='')
+param([string]$Proyecto=(Split-Path $PSScriptRoot -Parent),[int]$TimeoutSegundos=380,[string]$Ejecutable='',[switch]$ConVentana)
 $ErrorActionPreference='Stop'
 $exe=if($Ejecutable) { $Ejecutable } else { Join-Path $Proyecto 'Builds/SimulacroIncendioFICCT/SimulacroIncendioFICCT.exe' }
 if(!(Test-Path $exe)) { throw 'No hay ejecutable. Genere primero el build desde el Editor.' }
@@ -8,7 +8,8 @@ $marca=Get-Date -Format 'yyyyMMdd_HHmmss'
 $informe=Join-Path $destino ("Partida_$marca.json")
 $log=Join-Path $destino ("Player_$marca.log")
 # No -nographics: la prueba Shader Graph necesita un dispositivo grafico real.
-$argumentos=@('-batchmode','-screen-width','1280','-screen-height','720','-windowed','-ficct-autotest','-ficct-report',('"'+$informe+'"'),'-logFile',('"'+$log+'"'))
+$argumentos=@('-screen-width','1280','-screen-height','720','-windowed','-ficct-autotest','-ficct-report',('"'+$informe+'"'),'-logFile',('"'+$log+'"'))
+if(!$ConVentana) { $argumentos=@('-batchmode')+$argumentos }
 $p=Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -ArgumentList $argumentos -PassThru
 if(!$p.WaitForExit($TimeoutSegundos*1000)) {
     # Solo terminar el proceso de prueba que ESTE script acaba de crear.

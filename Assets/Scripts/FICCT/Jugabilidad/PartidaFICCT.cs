@@ -22,7 +22,14 @@ namespace FICCT.Jugabilidad
         public InteraccionFICCT interaccion;
         public HUDFICCT hud;
         public Transform encuentro;
-        public Transform pasoPlantaBaja;
+        // Propiedad, no campo serializado: mantiene el esquema binario del
+        // player existente y encuentra el punto aditivo al cargar la escena.
+        Transform pasoPB;
+        public Transform pasoPlantaBaja
+        {
+            get { if(pasoPB==null) pasoPB=transform.Find("PasoNavegablePlantaBaja"); return pasoPB; }
+            set { pasoPB=value; }
+        }
         public FocoIncendioFICCT[] focos=Array.Empty<FocoIncendioFICCT>();
         public PersonaSimulacroFICCT[] personas=Array.Empty<PersonaSimulacroFICCT>();
         public SalidaFICCT[] salidas=Array.Empty<SalidaFICCT>();
@@ -62,11 +69,26 @@ namespace FICCT.Jugabilidad
         void Awake()
         {
             Time.timeScale=1;
+            // Compatibilidad aditiva con la copia integrada anterior: el punto
+            // nuevo no exige reemplazar escena/arquitectura para un hotfix Mono.
+            if(pasoPlantaBaja==null)
+            {
+                pasoPlantaBaja=transform.Find("PasoNavegablePlantaBaja");
+                if(pasoPlantaBaja==null)
+                {
+                    pasoPlantaBaja=new GameObject("PasoNavegablePlantaBaja").transform;
+                    pasoPlantaBaja.SetParent(transform,false);
+                    pasoPlantaBaja.position=jugador.transform.root.TransformPoint(new Vector3(0,.01f,12));
+                }
+            }
             salud.GestionExterna=true; salud.DanioBloqueado=false; salud.AlMorir+=AlMorir;
             Estado=EstadoSimulacro.Normal;
         }
         void Start()
         {
+            if(!NavMesh.SamplePosition(pasoPlantaBaja.position,out var paso,.5f,NavMesh.AllAreas) || Mathf.Abs(paso.position.y-pasoPlantaBaja.position.y)>.35f)
+                throw new InvalidOperationException("El paso de evacuacion de PB no esta sobre el NavMesh existente.");
+            pasoPlantaBaja.position=paso.position;
             humo.Desactivar();
             foreach(var foco in focos) foco.Preparar(this);
             foreach(var persona in personas) persona.Inicializar(this);
