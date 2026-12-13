@@ -148,3 +148,5 @@ __pycache__/
 # Copia integrada regenerable para build; la escena fuente se conserva en Scenes.
 /Assets/FICCTJugabilidad/Build/
 /Assets/FICCTJugabilidad/Build.meta
+
+/Croquis_Digitales_FICCT/
