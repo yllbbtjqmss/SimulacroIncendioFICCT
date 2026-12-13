@@ -1,0 +1,15 @@
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var escena=SceneManager.GetActiveScene();
+        Directory.CreateDirectory("Respaldos");
+        string ruta="Respaldos/EstadoDirtyInspeccion.unity";
+        bool ok=EditorSceneManager.SaveScene(escena,ruta,true);
+        result.Log("copia="+ok+"; dirty="+escena.isDirty+"; ruta="+ruta);
+    }
+}

@@ -1,0 +1,1 @@
+PASS: agregado Pulsador_Decanato_PB junto a Acceso_Este; posicion=(-2.8600, 1.4000, 7.4688); todos los componentes existentes excepto lista de hijos Pulsadores identicos. Cinco pulsadores originales sin cambios. Unico trigger nuevo en Default; sin gestor adicional. Respaldo: Respaldos/PulsadorDecanato_20261212_105020_324

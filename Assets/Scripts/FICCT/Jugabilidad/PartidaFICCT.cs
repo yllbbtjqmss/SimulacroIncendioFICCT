@@ -57,6 +57,20 @@ namespace FICCT.Jugabilidad
         public float Tiempo { get; private set; }
         public int Rescatados => rescatados.Count;
         public int Evacuados => evacuados.Count;
+        readonly MarcadorPuntajeFICCT marcador=new MarcadorPuntajeFICCT();
+        public int PuntajeTotal => marcador.Total;
+        public int EstudiantesEvacuados => marcador.Estudiantes;
+        public int DocentesEvacuados => marcador.Docentes;
+        public bool DecanoEvacuado => marcador.Decano;
+        public int TotalCategoria(CategoriaPersonaFICCT categoria)
+        {
+            int total=0;
+            foreach(var n in personas) if(n!=null && Categoria(n)==categoria) total++;
+            return total;
+        }
+        public int PuntajeMaximo => TotalCategoria(CategoriaPersonaFICCT.Estudiante)*50+TotalCategoria(CategoriaPersonaFICCT.Docente)*80+TotalCategoria(CategoriaPersonaFICCT.Decano)*100;
+        public string ClasificacionPuntaje => marcador.Clasificacion(PuntajeMaximo);
+        static CategoriaPersonaFICCT Categoria(PersonaSimulacroFICCT n) => n.GetComponent<DatosPersonaFICCT>()?.categoria??CategoriaPersonaFICCT.Estudiante;
         public string Notificacion { get; private set; }
         public string MotivoFinal { get; private set; }
         public int CambiosRuta { get; private set; }
@@ -68,6 +82,8 @@ namespace FICCT.Jugabilidad
         readonly HashSet<string> evacuados=new HashSet<string>();
         void Awake()
         {
+            marcador.Reiniciar();
+            foreach(var n in personas) if(n!=null) n.GetComponent<DatosPersonaFICCT>()?.Reiniciar();
             Time.timeScale=1;
             // Compatibilidad aditiva con la copia integrada anterior: el punto
             // nuevo no exige reemplazar escena/arquitectura para un hotfix Mono.
@@ -143,7 +159,7 @@ namespace FICCT.Jugabilidad
         {
             if(Finalizada || Estado==EstadoSimulacro.Normal) return;
             if(manual && !PulsadorCompletado)
-            { PulsadorCompletado=true; Notificar("MISION COMPLETADA: pulsador de alarma activado.",5); }
+            { PulsadorCompletado=true; Notificar("¡Alarma activada!",5); }
             if(HayAlarma) return;
             HayAlarma=true; Estado=EstadoSimulacro.Alarma;
             emergencia.IniciarEmergencia(); // Evento docente: SOLO sirena y luces, sin volver a encender focos.
@@ -218,8 +234,11 @@ namespace FICCT.Jugabilidad
         }
         public void RegistrarPersona(PersonaSimulacroFICCT persona)
         {
-            if(Finalizada || !HayAlarma || Vector3.Distance(persona.transform.position,encuentro.position)>6.5f) return;
+            if(persona==null || Finalizada || !HayAlarma || Array.IndexOf(personas,persona)<0 || Vector3.Distance(persona.transform.position,encuentro.position)>6.5f) return;
             if(!evacuados.Add(persona.identificador)) return;
+            // Unico punto de concesion: misma llegada real y mismo ID que el contador existente.
+            if(marcador.Registrar(persona.identificador,Categoria(persona)))
+                persona.GetComponent<DatosPersonaFICCT>()?.ConfirmarLlegada();
             if(persona.tipo==TipoPersonaFICCT.Rescatable && persona.Ayudada) rescatados.Add(persona.identificador);
             persona.PonerASalvo(); RevisarVictoria();
         }

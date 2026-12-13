@@ -1,0 +1,177 @@
+{
+    "correcto": false,
+    "limites": "Play real: se teletransporta SOLO al jugador para preparar distancias/pisos; se fija la mirada. La tecla E se inyecta por Input System. No se llama a Seleccionar, EjecutarSeleccion ni ActivarAlarma desde la prueba. Sirena comprobada por reproduccion/muestras, no por escucha humana.",
+    "pasos": [
+        {
+            "prueba": "Cinco_pulsadores",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Input_Interact_E_habilitado",
+            "detalle": "Accion=Interact enabled=True interactions=Hold",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P0",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P0",
+            "detalle": "distanciaCamara=1.522367 contexto=[E] Activar alarma de incendio",
+            "correcto": false
+        },
+        {
+            "prueba": "HUD_Pulsador_P0",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P1",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P1",
+            "detalle": "distanciaCamara=1.526835 contexto=[E] Activar alarma de incendio",
+            "correcto": false
+        },
+        {
+            "prueba": "HUD_Pulsador_P1",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P2",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P2",
+            "detalle": "distanciaCamara=1.524551 contexto=[E] Activar alarma de incendio",
+            "correcto": false
+        },
+        {
+            "prueba": "HUD_Pulsador_P2",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P3",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P3",
+            "detalle": "distanciaCamara=1.522367 contexto=[E] Activar alarma de incendio",
+            "correcto": false
+        },
+        {
+            "prueba": "HUD_Pulsador_P3",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P4",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P4",
+            "detalle": "distanciaCamara=1.526835 contexto=[E] Activar alarma de incendio",
+            "correcto": false
+        },
+        {
+            "prueba": "HUD_Pulsador_P4",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Fuera_de_alcance_sin_prompt",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "E_lejos_no_activa",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Sin_apuntar_no_prompt",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Pared_real_impide_seleccion",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Antes_incendio_E_no_activa",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Antes_incendio_explica_condicion",
+            "detalle": "Pulsador preparado. Activalo cuando detectes el incendio.",
+            "correcto": true
+        },
+        {
+            "prueba": "Incendio_automatico_preparado",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Pausa_bloquea_E",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "E_real_InputSystem",
+            "detalle": "",
+            "correcto": false
+        },
+        {
+            "prueba": "E_activa_y_completa_mision",
+            "detalle": "",
+            "correcto": false
+        },
+        {
+            "prueba": "Mensaje_exacto_confirmacion",
+            "detalle": "¡INCENDIO DETECTADO! Activa un pulsador. Humo peligroso: manten C para agacharte.",
+            "correcto": false
+        },
+        {
+            "prueba": "HUD_confirmacion_y_mision",
+            "detalle": "¡INCENDIO DETECTADO! Activa un pulsador. Humo peligroso: manten C para agacharte.",
+            "correcto": false
+        },
+        {
+            "prueba": "Sirena_reproduciendose",
+            "detalle": "clip=Alarma volume=1 muted=False",
+            "correcto": false
+        },
+        {
+            "prueba": "Sirena_avanza_muestras",
+            "detalle": "samples=0 listenerPause=False listenerVolume=1",
+            "correcto": false
+        },
+        {
+            "prueba": "Luces_alarma",
+            "detalle": "",
+            "correcto": false
+        },
+        {
+            "prueba": "E_repetida_estado_estable",
+            "detalle": "",
+            "correcto": false
+        },
+        {
+            "prueba": "Sin_excepciones",
+            "detalle": "",
+            "correcto": true
+        }
+    ],
+    "errores": []
+}

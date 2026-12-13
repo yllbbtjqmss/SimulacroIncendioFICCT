@@ -18,25 +18,42 @@ namespace FICCT.Jugabilidad
         public bool Equipado => modeloEquipado!=null;
         public bool Descargando { get; private set; }
         public int RaycastsDescarga { get; private set; }
+        public int PulsacionesInteractuar { get; private set; }
         public ParticleSystem Espuma => espuma;
         Component seleccionado;
         GameObject modeloEquipado;
         ParticleSystem espuma;
         float consulta;
+        InputAction entradaInteractuar;
+        bool interaccionPendiente;
         void OnEnable()
         {
             ControlExclusivo=true;
-            if(accionInteractuar!=null) accionInteractuar.action.Enable();
+            entradaInteractuar=accionInteractuar!=null?accionInteractuar.action:null;
+            if(entradaInteractuar!=null) { entradaInteractuar.started+=SolicitarInteraccion; entradaInteractuar.Enable(); }
             if(accionDescargar!=null) accionDescargar.action.Enable();
         }
-        void OnDisable() { ControlExclusivo=partida!=null && partida.Finalizada; DetenerDescarga(); Contexto=""; }
+        void OnDisable()
+        {
+            if(entradaInteractuar!=null) entradaInteractuar.started-=SolicitarInteraccion;
+            entradaInteractuar=null; interaccionPendiente=false;
+            ControlExclusivo=partida!=null && partida.Finalizada; DetenerDescarga(); Contexto="";
+        }
+        void SolicitarInteraccion(InputAction.CallbackContext contexto)
+        {
+            // Interact usa Hold en el asset docente. started captura el toque
+            // inicial, sin exigir mantener E ni depender de un sondeo por frame.
+            if(partida!=null && !partida.Pausada && !partida.Finalizada && contexto.ReadValueAsButton()) interaccionPendiente=true;
+        }
         void OnDestroy() { ControlExclusivo=false; }
         void Update()
         {
-            if(partida.Finalizada || partida.Pausada) { DetenerDescarga(); return; }
+            if(partida.Finalizada || partida.Pausada) { interaccionPendiente=false; DetenerDescarga(); return; }
             consulta-=Time.unscaledDeltaTime;
             if(consulta<=0) { consulta=0.05f; Seleccionar(); }
-            if(accionInteractuar!=null?accionInteractuar.action.WasPressedThisFrame():Keyboard.current!=null && Keyboard.current.eKey.wasPressedThisFrame) EjecutarSeleccion();
+            bool interactuar=interaccionPendiente || (entradaInteractuar==null && Keyboard.current!=null && Keyboard.current.eKey.wasPressedThisFrame);
+            interaccionPendiente=false;
+            if(interactuar) { PulsacionesInteractuar++; Seleccionar(); EjecutarSeleccion(); }
             bool usar=accionDescargar!=null?accionDescargar.action.IsPressed():Mouse.current!=null && Mouse.current.leftButton.isPressed;
             if(usar) Descargar(Time.deltaTime); else DetenerDescarga();
         }
@@ -53,11 +70,21 @@ namespace FICCT.Jugabilidad
                 if(objetivo!=null)
                 {
                     if(objetivo.tipo==TipoObjetivoFICCT.Extintor && Equipado && Carga>0) { Contexto="Ya tienes un extintor equipado."; return; }
-                    seleccionado=objetivo; Contexto=objetivo.tipo==TipoObjetivoFICCT.Pulsador?"[E] Activar alarma de incendio":"[E] Recoger extintor"; return;
+                    seleccionado=objetivo;
+                    Contexto=objetivo.tipo==TipoObjetivoFICCT.Pulsador?"[E] Activar alarma":"[E] Recoger extintor";
+                    if(objetivo.tipo==TipoObjetivoFICCT.Pulsador && partida.Estado==EstadoSimulacro.Normal) Contexto+="\nEspera a que comience el incendio";
+                    if(objetivo.tipo==TipoObjetivoFICCT.Pulsador && partida.PulsadorCompletado) Contexto+="\nAlarma ya activada · misión completada.";
+                    return;
                 }
                 var persona=hit.collider.GetComponentInParent<PersonaSimulacroFICCT>();
                 if(persona!=null && persona.PuedeAyudarse)
-                { seleccionado=persona; Contexto=persona.tipo==TipoPersonaFICCT.Rescatable?"[E] Ayudar a persona herida":"[E] Guiar persona"; return; }
+                {
+                    seleccionado=persona;
+                    var datos=persona.GetComponent<DatosPersonaFICCT>();
+                    Contexto=persona.tipo==TipoPersonaFICCT.Rescatable?"[E] Ayudar a persona herida":datos!=null && datos.categoria==CategoriaPersonaFICCT.Decano?"[E] Guiar al Decano":"[E] Guiar "+(datos!=null?datos.nombreVisible:"persona");
+                    if(datos!=null) Contexto+=" · "+datos.Puntaje+" puntos al llegar al encuentro";
+                    return;
+                }
                 var puerta=hit.collider.GetComponentInParent<FICCTPuertaInteractiva>();
                 if(puerta!=null) { if(!puerta.bloqueada) { seleccionado=puerta; Contexto="[E] "+(puerta.abierta?"Cerrar":"Abrir")+" puerta"; } return; }
                 var mampara=hit.collider.GetComponentInParent<FICCTMampara>();
@@ -72,7 +99,7 @@ namespace FICCT.Jugabilidad
             {
                 if(objetivo.tipo==TipoObjetivoFICCT.Pulsador)
                 {
-                    if(partida.Estado==EstadoSimulacro.Normal) partida.Notificar("Pulsador preparado. Activalo cuando detectes el incendio.",3);
+                    if(partida.Estado==EstadoSimulacro.Normal) partida.Notificar("Espera a que comience el incendio",3);
                     else partida.ActivarAlarma(true);
                 }
                 else Equipar(objetivo);

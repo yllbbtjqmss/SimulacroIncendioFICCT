@@ -1,0 +1,1 @@
+PASS: 2071 pruebas del codigo C# real de MarcadorPuntajeFICCT. Sin Unity/PhysX/NavMesh; NO certifica escena ni HUD.

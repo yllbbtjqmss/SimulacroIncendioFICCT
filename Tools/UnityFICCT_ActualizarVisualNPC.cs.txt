@@ -1,0 +1,33 @@
+using System;
+using System.IO;
+using System.Linq;
+using FICCT.Editor;
+using FICCT.Jugabilidad;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        if(EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) throw new Exception("Editor ocupado.");
+        var escena=SceneManager.GetActiveScene();
+        var p=escena.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<PartidaFICCT>(true)).Single();
+        string Firma()
+        {
+            return string.Join("\n",p.personas.SelectMany(n=>n.GetComponentsInChildren<Component>(true))
+                .Where(c=>c is Collider || c is UnityEngine.AI.NavMeshAgent || c is PersonaSimulacroFICCT || c is PersonaEvacuando)
+                .Select(c=>c.GetEntityId()+":"+EditorJsonUtility.ToJson(c)));
+        }
+        string firma=Firma();
+        ModelosNPCFICCT.ActualizarMenu();
+        if(firma!=Firma()) throw new Exception("Cambios en colliders/agentes/logica NPC.");
+        var errors=InstaladorJugabilidadFICCT.Validar(p);
+        if(errors.Count>0) throw new Exception(string.Join("\n",errors));
+        string texto="PASS: 24 modelos; componentes funcionales/colliders/agentes identicos; arquitectura identica; validacion completa sin errores.\n";
+        Directory.CreateDirectory("Evidencia/NPC");
+        File.WriteAllText("Evidencia/NPC/Aplicacion.txt",texto);
+        result.Log(texto+" Escena modificada en memoria con respaldo; aun sin guardar.");
+    }
+}

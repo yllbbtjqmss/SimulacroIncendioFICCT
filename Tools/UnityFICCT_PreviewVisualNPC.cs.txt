@@ -1,0 +1,40 @@
+using System.IO;
+using System.Linq;
+using FICCT.Jugabilidad;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using Object=UnityEngine.Object;
+
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var personas=Object.FindObjectsByType<PersonaSimulacroFICCT>().OrderBy(n=>n.indice).ToArray();
+        var grupo=new GameObject("VistaTemporalNPC");
+        var rt=new RenderTexture(1400,600,24); rt.Create();
+        var tex=new Texture2D(1400,600,TextureFormat.RGB24,false);
+        var previo=RenderTexture.active;
+        try
+        {
+            int[] elegidos={0,1,6,11,20,21};
+            for(int i=0;i<elegidos.Length;i++)
+            {
+                var clon=Object.Instantiate(personas[elegidos[i]].GetComponentInChildren<AnimacionPersonaFICCT>().gameObject,grupo.transform);
+                clon.transform.localPosition=new Vector3(i*.8f,0,0);
+                foreach(var t in clon.GetComponentsInChildren<Transform>()) t.gameObject.layer=30;
+            }
+            var go=new GameObject("CamaraTemporalNPC"); go.transform.SetParent(grupo.transform);
+            var cam=go.AddComponent<Camera>(); cam.clearFlags=CameraClearFlags.SolidColor; cam.backgroundColor=new Color(.21f,.24f,.28f);
+            cam.cullingMask=1<<30; cam.orthographic=true; cam.orthographicSize=1.15f; cam.targetTexture=rt;
+            cam.transform.position=new Vector3(2.5f,1.55f,7); cam.transform.LookAt(new Vector3(2,.85f,0));
+            var luz=new GameObject("LuzTemporalNPC"); luz.transform.SetParent(grupo.transform);
+            var l=luz.AddComponent<Light>(); l.type=LightType.Directional; l.intensity=2; l.cullingMask=1<<30; l.transform.rotation=Quaternion.Euler(35,160,0);
+            RenderPipeline.SubmitRenderRequest(cam,new UniversalRenderPipeline.SingleCameraRequest { destination=rt });
+            RenderTexture.active=rt; tex.ReadPixels(new Rect(0,0,1400,600),0,0); tex.Apply();
+            Directory.CreateDirectory("Evidencia/NPC"); File.WriteAllBytes("Evidencia/NPC/VistaModelos.png",tex.EncodeToPNG());
+            result.Log("Vista renderizada con URP: Evidencia/NPC/VistaModelos.png");
+        }
+        finally { RenderTexture.active=previo; Object.DestroyImmediate(grupo); Object.DestroyImmediate(tex); rt.Release(); Object.DestroyImmediate(rt); }
+    }
+}

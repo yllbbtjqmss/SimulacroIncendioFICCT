@@ -1,0 +1,9 @@
+using FICCT.Editor;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        PruebasModelosNPCFICCT.Ejecutar();
+        result.Log("Pruebas nativas de modelos completadas; informe Evidencia/NPC/PruebasModelos.txt.");
+    }
+}

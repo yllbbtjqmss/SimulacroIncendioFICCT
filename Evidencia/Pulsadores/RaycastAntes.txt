@@ -1,0 +1,11 @@
+InputUpdateMode=ProcessEventsInDynamicUpdate
+Pulsador_P0 destino=caja roja; impactos=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P0 trigger=True distancia=1.419 | FICCT236/Edificio/PlantaBaja/ParedesCompartidas/Ascensor trigger=False distancia=1.602
+Pulsador_P0 destino=etiqueta ALARMA; impactos=FICCT236/Edificio/PlantaBaja/ParedesCompartidas/Ascensor trigger=False distancia=1.605
+Pulsador_P1 destino=caja roja; impactos=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P1 trigger=True distancia=1.419 | FICCT236/Edificio/Piso_1/ParedesCompartidas/Ascensor trigger=False distancia=1.602
+Pulsador_P1 destino=etiqueta ALARMA; impactos=FICCT236/Edificio/Piso_1/ParedesCompartidas/Ascensor trigger=False distancia=1.605
+Pulsador_P2 destino=caja roja; impactos=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P2 trigger=True distancia=1.419 | FICCT236/Edificio/Piso_2/ParedesCompartidas/Ascensor trigger=False distancia=1.602
+Pulsador_P2 destino=etiqueta ALARMA; impactos=FICCT236/Edificio/Piso_2/ParedesCompartidas/Ascensor trigger=False distancia=1.605
+Pulsador_P3 destino=caja roja; impactos=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P3 trigger=True distancia=1.419 | FICCT236/Edificio/Piso_3/ParedesCompartidas/Ascensor trigger=False distancia=1.602
+Pulsador_P3 destino=etiqueta ALARMA; impactos=FICCT236/Edificio/Piso_3/ParedesCompartidas/Ascensor trigger=False distancia=1.605
+Pulsador_P4 destino=caja roja; impactos=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P4 trigger=True distancia=1.419 | FICCT236/Edificio/Piso_4/ParedesCompartidas/Ascensor trigger=False distancia=1.602
+Pulsador_P4 destino=etiqueta ALARMA; impactos=FICCT236/Edificio/Piso_4/ParedesCompartidas/Ascensor trigger=False distancia=1.605

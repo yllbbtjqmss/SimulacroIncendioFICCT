@@ -1,0 +1,4 @@
+Unity=6000.4.9f1; Play real 12 s simulados; correcto=True; Time=12.00123; partidaActiva=True
+24 modelos presentes; caminando=24; corriendo=18; brazos sincronizados=24; heridos agachados=True; se levantan tras ayudar=True; errores=0
+
+Prueba llama alarma y ayuda mediante API existente solo en Play; no certifica partida completa ni sustituye las 44 pruebas historicas.

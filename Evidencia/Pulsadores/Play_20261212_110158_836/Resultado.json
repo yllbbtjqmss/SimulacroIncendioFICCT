@@ -1,0 +1,202 @@
+{
+    "correcto": true,
+    "limites": "Play real: se teletransporta SOLO al jugador para preparar distancias/pisos; se fija la mirada. La tecla E se inyecta por Input System. No se llama a Seleccionar, EjecutarSeleccion ni ActivarAlarma desde la prueba. Sirena comprobada por reproduccion/muestras, no por escucha humana.",
+    "pasos": [
+        {
+            "prueba": "Seis_pulsadores_cinco_originales",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Input_Interact_E_habilitado",
+            "detalle": "Accion=Interact enabled=True interactions=Hold",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_Decanato_PB",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_Decanato_PB",
+            "detalle": "distanciaCamara=1.522367 contexto=[E] Activar alarma\nEspera a que comience el incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "HUD_Pulsador_Decanato_PB",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Etiqueta_ALARMA_interactiva_Pulsador_Decanato_PB",
+            "detalle": "[E] Activar alarma\nEspera a que comience el incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P0",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P0",
+            "detalle": "distanciaCamara=1.522367 contexto=[E] Activar alarma\nEspera a que comience el incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "HUD_Pulsador_P0",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P1",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P1",
+            "detalle": "distanciaCamara=1.526835 contexto=[E] Activar alarma\nEspera a que comience el incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "HUD_Pulsador_P1",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P2",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P2",
+            "detalle": "distanciaCamara=1.524551 contexto=[E] Activar alarma\nEspera a que comience el incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "HUD_Pulsador_P2",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P3",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P3",
+            "detalle": "distanciaCamara=1.522367 contexto=[E] Activar alarma\nEspera a que comience el incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "HUD_Pulsador_P3",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Collider_Pulsador_P4",
+            "detalle": "capa=0",
+            "correcto": true
+        },
+        {
+            "prueba": "Raycast_prompt_Pulsador_P4",
+            "detalle": "distanciaCamara=1.526835 contexto=[E] Activar alarma\nEspera a que comience el incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "HUD_Pulsador_P4",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Fuera_de_alcance_sin_prompt",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "E_lejos_no_activa",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Sin_apuntar_no_prompt",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Pared_real_impide_seleccion",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Antes_incendio_E_no_activa",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Antes_incendio_explica_condicion",
+            "detalle": "Espera a que comience el incendio",
+            "correcto": true
+        },
+        {
+            "prueba": "Incendio_automatico_preparado",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Pausa_bloquea_E",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "E_real_InputSystem",
+            "detalle": "solicitudes antes=2 despues=3",
+            "correcto": true
+        },
+        {
+            "prueba": "E_activa_y_completa_mision",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Mensaje_exacto_confirmacion",
+            "detalle": "¡Alarma activada!",
+            "correcto": true
+        },
+        {
+            "prueba": "HUD_confirmacion_y_mision",
+            "detalle": "¡Alarma activada!",
+            "correcto": true
+        },
+        {
+            "prueba": "Sirena_reproduciendose",
+            "detalle": "clip=Alarma volume=1 muted=False",
+            "correcto": true
+        },
+        {
+            "prueba": "Sirena_avanza_muestras",
+            "detalle": "samples=15993 listenerPause=False listenerVolume=1",
+            "correcto": true
+        },
+        {
+            "prueba": "Luces_alarma",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "NPC_inician_evacuacion",
+            "detalle": "moviendo=20/24",
+            "correcto": true
+        },
+        {
+            "prueba": "E_repetida_estado_estable",
+            "detalle": "",
+            "correcto": true
+        },
+        {
+            "prueba": "Sin_excepciones",
+            "detalle": "",
+            "correcto": true
+        }
+    ],
+    "errores": []
+}

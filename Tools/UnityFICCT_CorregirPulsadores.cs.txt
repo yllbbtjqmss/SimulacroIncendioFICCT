@@ -1,0 +1,17 @@
+using System;
+using FICCT.Editor;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        if(EditorApplication.isPlayingOrWillChangePlaymode) throw new Exception("Detenga Play.");
+        var escena=SceneManager.GetActiveScene();
+        if(escena.isDirty) throw new Exception("Hay cambios propios sin guardar: no se guardara automaticamente sobre ellos.");
+        CorreccionPulsadoresFICCT.Aplicar();
+        if(!EditorSceneManager.SaveScene(escena)) throw new Exception("No se pudo guardar correccion localizada.");
+        result.Log("Correccion localizada aplicada y guardada; todos los componentes salvo los cinco colliders de pulsador permanecen identicos.");
+    }
+}

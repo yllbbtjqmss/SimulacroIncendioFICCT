@@ -1,0 +1,22 @@
+using System;
+using System.Linq;
+using FICCT.Editor;
+using FICCT.Jugabilidad;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var escena=SceneManager.GetActiveScene();
+        if(EditorApplication.isPlayingOrWillChangePlaymode || escena.isDirty) throw new Exception("Detenga Play y conserve/guarde cambios propios antes de la aplicacion automatica.");
+        PulsadorDecanatoFICCT.Agregar();
+        var p=escena.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<PartidaFICCT>()).Single();
+        int cantidad=p.GetComponentsInChildren<ObjetivoFICCT>().Count(o=>o.tipo==TipoObjetivoFICCT.Pulsador);
+        PulsadorDecanatoFICCT.Agregar();
+        if(cantidad!=6 || p.GetComponentsInChildren<ObjetivoFICCT>().Count(o=>o.tipo==TipoObjetivoFICCT.Pulsador)!=6) throw new Exception("Numero de pulsadores/idempotencia invalido.");
+        if(!EditorSceneManager.SaveScene(escena)) throw new Exception("No se pudo guardar.");
+        result.Log("Pulsador Decanato agregado y guardado. Dos ejecuciones mantienen seis pulsadores; los cinco originales intactos.");
+    }
+}

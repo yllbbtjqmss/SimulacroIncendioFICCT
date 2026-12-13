@@ -1,4 +1,29 @@
-# Simulacro de incendio — FICCT
+# Simulacro de incendio - FICCT
+
+## Demostracion: nuevo pulsador junto al Decanato
+
+Ya agregado y guardado en `Assets/Scenes/FICCT236.unity`: pulsador rojo con centro blanco, fuera de SalaDocentes PB, junto a `Acceso_Este`. Hierarchy: `JugabilidadFICCT/Pulsadores/Pulsador_Decanato_PB`. A 1–2 m, apuntar y pulsar E despues de iniciarse el incendio. Antes indica «Espera a que comience el incendio»; al activar muestra «¡Alarma activada!». Alcance 2,7 m. No reinstalar jugabilidad. Detalles/pruebas: [PULSADOR_DECANATO_FICCT.md](PULSADOR_DECANATO_FICCT.md). Se conservan los otros cinco pulsadores; no hay nuevo EXE/ZIP.
+
+## Puntaje y Decanato (ampliacion lista para instalar)
+
+**Requiere aplicar el menu localizado en Unity:** `FICCT > Instalar puntaje y Decanato (local)`, luego Ctrl+S. El puente del Editor denego acceso, por lo que no se afirma que esta ampliacion ya este aplicada a la escena. No reinstalar toda la jugabilidad.
+
+Decano opcional (100), dos Docentes (80), 21 Estudiantes (50): maximo 1310. Solo se puntua en la llegada real al encuentro, una vez por persona. HUD y resumen final muestran total/desglose; R limpia todo. SalaDocentes PB se aprovecha como sector Decanato sin mover arquitectura ni mobiliario original. Conserva los 24 comportamientos anteriores y los tres heridos obligatorios.
+
+Pruebas ejecutadas: nucleo puro 2071 PASS y compilacion Runtime/Editor desde disco con referencias Unity, sin errores. Pruebas nativas/HUD/NavMesh pendientes de permiso o ejecucion manual. Instrucciones completas, limites y archivos: **[PUNTAJE_DECANATO_FICCT.md](PUNTAJE_DECANATO_FICCT.md)**. No hay nuevo EXE/ZIP.
+
+## Mejora visual de NPC (escena para Play)
+
+Los 24 NPC de `Assets/Scenes/FICCT236.unity` tienen modelos humanos low poly construidos con geometria propia: cabeza facetada, cabello, cuello, ropa, brazos/manos, piernas y zapatillas. Hay siluetas masculinas/femeninas, seis tonos de piel, diferentes cabellos/ropas y ocho mochilas. Alturas configuradas: 1,55–1,85 m aproximadamente.
+
+- Abrir esa escena y pulsar **Play**: la mejora ya esta aplicada; **no reinstalar** la jugabilidad.
+- Para aplicarla a otra copia que ya tenga los 24 NPC: **FICCT > Actualizar solo modelos de NPC**, luego **Ctrl+S**. Solo modifica representacion visual, respalda el estado abierto en `Respaldos/NPC_Visual_*` y admite Undo; no abre escenas ni guarda automaticamente sobre cambios propios.
+- **FICCT > Probar modelos de NPC (sin Play)** comprueba proporciones, apoyo del calzado y poses sobre clones temporales.
+- **FICCT > Probar animacion NPC en Play (12 segundos)** ejecuta un ensayo corto y sale de Play automaticamente. Usa alarma/ayuda mediante las APIs existentes solo durante el ensayo; no guarda esos estados. Informe: `Evidencia/NPC/PlayAnimacion.txt`.
+
+`AnimacionPersonaFICCT` solo lee la velocidad real del NavMeshAgent y el estado de ayuda: anima articulaciones al caminar/correr, respira en reposo y mantiene a los tres heridos agachados hasta recibir ayuda. Una solucion geometrica de piernas mantiene horizontales las suelas y evita el rebote flotante. Se conservan el collider y el script docente; solo se ocultan sus renderers antiguos.
+
+**No se genero otro EXE/ZIP para esta mejora.** Los binarios anteriores no contienen estos modelos. Vista renderizada: `Evidencia/NPC/VistaModelos.png`. Las 44 pruebas historicas de jugabilidad permanecen intactas; no confundirlas con el ensayo visual corto.
 
 Proyecto educativo de evacuación en primera persona, basado en los scripts del docente y en la facultad existente. **Unity 6.4: 6000.4.9f1, URP, Input System y AI Navigation ya incluidos.** No requiere assets de pago ni paquetes nuevos.
 

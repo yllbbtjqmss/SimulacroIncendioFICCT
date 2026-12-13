@@ -1,0 +1,15 @@
+Play=False; dirty=False; alcance=2.7; activo=True
+Accion=Interact; id=852140f2-7766-474d-8707-702459ba45f3; habilitada=False; tipo=Button; interacciones=Hold
+Binding=<Keyboard>/e; interacciones=
+Binding=<Gamepad>/buttonNorth; interacciones=
+FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P0; mundo=(12.1200, 1.4000, 21.9000); capa=0/Default; activo=True; collider=True trigger=True tamano=(0.55, 0.55, 0.20)
+FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P1; mundo=(12.1200, 5.2000, 21.9000); capa=0/Default; activo=True; collider=True trigger=True tamano=(0.55, 0.55, 0.20)
+FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P2; mundo=(12.1200, 9.0000, 21.9000); capa=0/Default; activo=True; collider=True trigger=True tamano=(0.55, 0.55, 0.20)
+FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P3; mundo=(12.1200, 12.8000, 21.9000); capa=0/Default; activo=True; collider=True trigger=True tamano=(0.55, 0.55, 0.20)
+FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P4; mundo=(12.1200, 16.6000, 21.9000); capa=0/Default; activo=True; collider=True trigger=True tamano=(0.55, 0.55, 0.20)
+MarcadorVisual=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P0/Modelo; posicion=(12.12, 1.40, 21.90); objetivo=True; color=RGBA(0.851, 0.102, 0.102, 1.000)
+MarcadorVisual=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P1/Modelo; posicion=(12.12, 5.20, 21.90); objetivo=True; color=RGBA(0.851, 0.102, 0.102, 1.000)
+MarcadorVisual=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P2/Modelo; posicion=(12.12, 9.00, 21.90); objetivo=True; color=RGBA(0.851, 0.102, 0.102, 1.000)
+MarcadorVisual=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P3/Modelo; posicion=(12.12, 12.80, 21.90); objetivo=True; color=RGBA(0.851, 0.102, 0.102, 1.000)
+MarcadorVisual=FICCT236/JugabilidadFICCT/Pulsadores/Pulsador_P4/Modelo; posicion=(12.12, 16.60, 21.90); objetivo=True; color=RGBA(0.851, 0.102, 0.102, 1.000)
+HUD contexto=FICCT236/HUD/HUDSimulacro/InteraccionContextual; activo=True; color=RGBA(1.000, 1.000, 1.000, 1.000); fontSize=25

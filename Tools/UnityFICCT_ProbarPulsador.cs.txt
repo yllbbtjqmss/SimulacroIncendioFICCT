@@ -1,0 +1,9 @@
+using FICCT.Editor;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        PruebasPulsadorFICCT.Iniciar();
+        result.Log("Prueba Play real iniciada: raycast, HUD y E via Input System. No se llama al metodo de activacion directamente.");
+    }
+}

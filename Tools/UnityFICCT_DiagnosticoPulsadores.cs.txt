@@ -1,0 +1,30 @@
+using System.IO;
+using System.Linq;
+using FICCT.Jugabilidad;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var escena=SceneManager.GetActiveScene();
+        var p=escena.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<PartidaFICCT>(true)).Single();
+        string Ruta(Transform t) => t.parent==null?t.name:Ruta(t.parent)+"/"+t.name;
+        var lineas=new System.Collections.Generic.List<string>();
+        lineas.Add("Play="+EditorApplication.isPlaying+"; dirty="+escena.isDirty+"; alcance="+p.interaccion.alcance+"; activo="+p.interaccion.isActiveAndEnabled);
+        var a=p.interaccion.accionInteractuar?.action;
+        lineas.Add("Accion="+a?.name+"; id="+a?.id+"; habilitada="+a?.enabled+"; tipo="+a?.type+"; interacciones="+a?.interactions);
+        if(a!=null) foreach(var b in a.bindings) lineas.Add("Binding="+b.effectivePath+"; interacciones="+b.effectiveInteractions);
+        foreach(var o in p.GetComponentsInChildren<ObjetivoFICCT>(true).Where(o=>o.tipo==TipoObjetivoFICCT.Pulsador))
+        {
+            var col=o.GetComponent<BoxCollider>();
+            lineas.Add(Ruta(o.transform)+"; mundo="+o.transform.position.ToString("F4")+"; capa="+o.gameObject.layer+"/"+LayerMask.LayerToName(o.gameObject.layer)+"; activo="+o.gameObject.activeInHierarchy+"; collider="+(col!=null?col.enabled+" trigger="+col.isTrigger+" tamano="+col.size:"FALTA"));
+        }
+        var marcadores=escena.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Renderer>(true)).Where(r=>r.name.Contains("Alarma") || (PrefabUtility.GetCorrespondingObjectFromSource(r.gameObject)?.name??"").Contains("Marcador_Alarma"));
+        foreach(var r in marcadores) lineas.Add("MarcadorVisual="+Ruta(r.transform)+"; posicion="+r.transform.position+"; objetivo="+(r.GetComponentInParent<ObjetivoFICCT>()!=null)+"; color="+(r.sharedMaterial!=null?r.sharedMaterial.color.ToString():"null"));
+        lineas.Add("HUD contexto="+Ruta(p.hud.contexto.transform)+"; activo="+p.hud.contexto.gameObject.activeInHierarchy+"; color="+p.hud.contexto.color+"; fontSize="+p.hud.contexto.fontSize);
+        Directory.CreateDirectory("Evidencia/Pulsadores"); File.WriteAllLines("Evidencia/Pulsadores/DiagnosticoInicial.txt",lineas);
+        result.Log(string.Join("\n",lineas));
+    }
+}

@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using FICCT.Jugabilidad;
+
+internal static class Program
+{
+    static int pruebas;
+    static void Check(bool ok,string texto) { pruebas++; if(!ok) throw new Exception(texto); }
+    static void Rechaza(Action accion,string texto)
+    {
+        bool rechazo=false; try { accion(); } catch(ArgumentException) { rechazo=true; }
+        Check(rechazo,texto);
+    }
+    public static void Main()
+    {
+        var m=new MarcadorPuntajeFICCT();
+        Check(m.Total==0 && m.Estudiantes==0 && m.Docentes==0 && !m.Decano,"Inicio en cero");
+        Check(MarcadorPuntajeFICCT.Valor(CategoriaPersonaFICCT.Estudiante)==50,"Valor estudiante");
+        Check(MarcadorPuntajeFICCT.Valor(CategoriaPersonaFICCT.Docente)==80,"Valor docente");
+        Check(MarcadorPuntajeFICCT.Valor(CategoriaPersonaFICCT.Decano)==100,"Valor decano");
+        Check(m.Registrar("estudiante",CategoriaPersonaFICCT.Estudiante) && m.Total==50,"Primera llegada 50");
+        Check(m.Registrar("docente",CategoriaPersonaFICCT.Docente) && m.Total==130,"Segunda llegada 130");
+        Check(m.Registrar("decano",CategoriaPersonaFICCT.Decano) && m.Total==230,"Tercera llegada 230");
+        Check(m.Estudiantes==1 && m.Docentes==1 && m.Decano,"Desglose tres llegadas");
+        Check(!m.Registrar("estudiante",CategoriaPersonaFICCT.Decano) && m.Total==230,"Mismo ID incluso con otra categoria no vuelve a sumar");
+        Rechaza(()=>m.Registrar(null,CategoriaPersonaFICCT.Docente),"ID null");
+        Rechaza(()=>m.Registrar(" ",CategoriaPersonaFICCT.Docente),"ID blanco");
+        Rechaza(()=>m.Registrar("invalido",(CategoriaPersonaFICCT)99),"Categoria invalida");
+        Check(m.Total==230,"Los rechazos no alteran puntaje");
+        Check(m.Registrar("invalido",CategoriaPersonaFICCT.Docente),"Un rechazo no consume el ID");
+        m.Reiniciar(); Check(m.Total==0 && !m.Decano && m.Estudiantes==0 && m.Docentes==0,"Reinicio limpia todo");
+        for(int i=0;i<24;i++) Check(m.Registrar("NPC-"+i,i==23?CategoriaPersonaFICCT.Decano:i<2?CategoriaPersonaFICCT.Docente:CategoriaPersonaFICCT.Estudiante),"Llegada unica "+i);
+        Check(m.Total==1310 && m.Estudiantes==21 && m.Docentes==2 && m.Decano,"Maximo 1310: 21 estudiantes + 2 docentes + decano");
+        for(int i=0;i<24;i++) Check(!m.Registrar("NPC-"+i,CategoriaPersonaFICCT.Estudiante),"Repeticion "+i);
+        Check(m.Total==1310 && m.Clasificacion(1310)=="Evacuación excelente","Puntaje congelado ante duplicados");
+        m.Reiniciar(); m.Registrar("NPC-0",CategoriaPersonaFICCT.Estudiante);
+        Check(m.Total==50,"ID reutilizable tras reiniciar");
+        Check(m.Clasificacion(1000)=="Evacuación deficiente","Clasificacion baja");
+        Check(m.Clasificacion(100)=="Evacuación aceptable","Clasificacion media");
+        Check(m.Clasificacion(70)=="Evacuación destacada","Clasificacion alta");
+        Check(m.Clasificacion(55)=="Evacuación excelente","Clasificacion casi maxima");
+        Check(m.Clasificacion(0)=="Evacuación deficiente","Sin poblacion evita division por cero");
+        m.Reiniciar();
+        var aleatorio=new Random(236); var conocidos=new Dictionary<string,CategoriaPersonaFICCT>();
+        int esperado=0,estudiantes=0,docentes=0; bool decano=false;
+        for(int i=0;i<1000;i++)
+        {
+            string id="ID-"+aleatorio.Next(80); var cat=(CategoriaPersonaFICCT)aleatorio.Next(3); bool nuevo=!conocidos.ContainsKey(id);
+            if(nuevo)
+            {
+                conocidos.Add(id,cat); esperado+=cat==CategoriaPersonaFICCT.Estudiante?50:cat==CategoriaPersonaFICCT.Docente?80:100;
+                if(cat==CategoriaPersonaFICCT.Estudiante) estudiantes++; else if(cat==CategoriaPersonaFICCT.Docente) docentes++; else decano=true;
+            }
+            Check(m.Registrar(id,cat)==nuevo,"Consistencia aleatoria registro "+i);
+            Check(m.Total==esperado && m.Estudiantes==estudiantes && m.Docentes==docentes && m.Decano==decano,"Consistencia aleatoria contadores "+i);
+        }
+        Console.WriteLine("PASS: "+pruebas+" pruebas del codigo C# real de MarcadorPuntajeFICCT. Sin Unity/PhysX/NavMesh; NO certifica escena ni HUD.");
+    }
+}

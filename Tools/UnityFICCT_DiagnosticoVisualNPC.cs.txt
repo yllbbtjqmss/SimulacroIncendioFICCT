@@ -1,0 +1,16 @@
+using System.Linq;
+using FICCT.Jugabilidad;
+using UnityEditor;
+using UnityEngine;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var p=Object.FindAnyObjectByType<PartidaFICCT>();
+        result.Log("background="+Application.runInBackground+" ensayo="+SessionState.GetBool("FICCT.PruebaAnimacionNPC",false)+" relojEditor="+EditorApplication.timeSinceStartup);
+        if(EditorApplication.isPlaying) Application.runInBackground=true;
+        result.Log("Play="+EditorApplication.isPlaying+" pausado="+EditorApplication.isPaused+" time="+Time.time+" frame="+Time.frameCount+" scale="+Time.timeScale+" pActivo="+p.isActiveAndEnabled+" final="+p.Finalizada);
+        if(EditorApplication.isPlaying && SessionState.GetBool("FICCT.PruebaAnimacionNPC",false)) { EditorApplication.isPaused=false; EditorApplication.QueuePlayerLoopUpdate(); }
+        result.Log(string.Join("\n",p.personas.Take(4).Select(n=>n.name+" npcActivo="+n.isActiveAndEnabled+" agente="+n.agente.enabled+" modelo="+n.GetComponentInChildren<AnimacionPersonaFICCT>().isActiveAndEnabled)));
+    }
+}

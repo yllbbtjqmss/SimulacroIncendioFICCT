@@ -1,0 +1,37 @@
+{
+  "correcto": true,
+  "limites": "Compara la escena guardada con su respaldo: correccion solo de documentos visuales conocidos.\nNo inicia/controla Unity ni certifica importacion o aspecto renderizado en Play.\n",
+  "respaldo": "Respaldos\\RotuloDecanato_20261212_095454_797\\AntesRotulo.unity",
+  "escena": "Assets\\Scenes\\FICCT236.unity",
+  "documentos_protegidos_identicos": 38493,
+  "documentos_borrados": [
+    481728659,
+    481728660,
+    481728661,
+    481728662
+  ],
+  "documentos_nuevos": [
+    2032017000,
+    2032017001,
+    2032017002,
+    2032017003
+  ],
+  "documentos_modificados": [
+    583768134,
+    583768135,
+    1797271914
+  ],
+  "texto": "DECANATO",
+  "placa_metros": [
+    0.85,
+    0.2,
+    0.012
+  ],
+  "posicion_local_puerta": [
+    0,
+    2.46,
+    -0.111
+  ],
+  "sha256_antes": "0d5f7e6c5e758878d7446359198d7ef2552834dd11e63574ede7078034c27fad",
+  "sha256_despues": "25c459f2f3964a18a1ae25b28529ecb6a56c6c6917cbe15cf1d584c113f9cefd"
+}

@@ -1,0 +1,36 @@
+VALIDACION FINAL - PULSADOR JUNTO AL DECANATO
+Fecha: 2026-12-12
+Escena: Assets/Scenes/FICCT236.unity
+Unity: 6000.4.9f1
+
+ESTADO ENCONTRADO
+- Pulsador_Decanato_PB ya aplicado y guardado en FICCT236/JugabilidadFICCT/Pulsadores/.
+- Posicion mundial: (-2.8600, 1.4000, 7.4688), junto a Edificio/PlantaBaja/SalaDocentes/Acceso_Este.
+- Cinco pulsadores originales P0..P4 conservados; total seis.
+- Mensajes: "[E] Activar alarma", "Espera a que comience el incendio", "¡Alarma activada!".
+- Entrada E capturada por Input System aunque el asset declare Hold.
+- Reutiliza PartidaFICCT/GestorEmergencia existentes; no hay gestor nuevo.
+
+CAMBIOS DE ESTA CONTINUACION
+- Se agrego al ensayo una comprobacion explicita de evacuacion de NPC.
+- Se guardo la escena y se repitio el Play real completo.
+
+PRUEBA REAL EJECUTADA
+- Informe: Evidencia/Pulsadores/Play_20261212_110158_836/Resultado.json
+- Resultado: 39/39 PASS, 0 fallos, 0 errores/excepciones.
+- NPC_inician_evacuacion: PASS, moviendo=20/24.
+- Raycast/HUD del nuevo pulsador y de los cinco originales: PASS.
+- Fuera de alcance, sin apuntar y pared real: PASS (no muestran/seleccionan).
+- Antes del incendio: E no activa y explica "Espera a que comience el incendio": PASS.
+- Pausa bloquea E: PASS.
+- E real inyectada por Input System: PASS.
+- Sirena reproduciendose y avanzando muestras: PASS.
+- Luces de emergencia: PASS.
+- Mision PULSADOR COMPLETADO y HUD: PASS.
+- Pulsacion repetida sin duplicar: PASS.
+- Capturas: Prompt.png y AlarmaActivada.png en la misma carpeta.
+
+ESTADO FINAL NATIVO
+- Play=False; compilando=False; escena FICCT236; dirty=False (guardada).
+- No se genero EXE ni ZIP; no se hizo push.
+- No se modificaron arquitectura, personajes/animaciones, Decanato/rotulo, puntajes ni condiciones de victoria/derrota.

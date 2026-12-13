@@ -1,0 +1,14 @@
+using System;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+internal class CommandScript : IRunCommand
+{
+    public void Execute(ExecutionResult result)
+    {
+        var escena=SceneManager.GetActiveScene();
+        if(EditorApplication.isPlayingOrWillChangePlaymode) throw new Exception("Detenga Play.");
+        if(!EditorSceneManager.SaveScene(escena)) throw new Exception("No se pudo guardar.");
+        result.Log("Escena guardada; dirty="+escena.isDirty);
+    }
+}

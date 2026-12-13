@@ -1,0 +1,2 @@
+PASS: 24 NPC = 1 Decano (100) + 2 Docentes (80) + 21 Estudiantes (50); maximo 1310; HUD/oficina/referencias sin duplicados detectados. Validacion sin modificar la escena.
+Esto no certifica idempotencia ejecutada, movimiento ni Carve: probar instalacion en copia nativa y Play por separado.

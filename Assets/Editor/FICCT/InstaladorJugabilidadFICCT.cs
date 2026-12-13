@@ -170,6 +170,8 @@ namespace FICCT.Editor
             {
                 var existente=anterior.GetComponent<PartidaFICCT>();
                 if(existente==null) throw new InvalidOperationException("Jerarquia existente sin coordinador; se conserva para diagnostico.");
+                foreach(var persona in existente.personas) ModelosNPCFICCT.Asegurar(persona,undo);
+                InstaladorDecanatoFICCT.Asegurar(existente,undo);
                 return existente;
             }
             string firma=FirmaArquitectura(raiz);
@@ -216,6 +218,7 @@ namespace FICCT.Editor
             CrearPersonas(p,grupo,raiz);
             CrearEncuentro(p,grupo);
             CrearHUD(p,raiz.Find("HUD"));
+            InstaladorDecanatoFICCT.Asegurar(p,undo);
             if(Object.FindObjectsByType<EventSystem>(FindObjectsInactive.Include).All(e=>e.gameObject.scene!=raiz.gameObject.scene))
             {
                 var es=Grupo("EventSystem",grupo).gameObject; es.AddComponent<EventSystem>(); es.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();
@@ -297,7 +300,7 @@ namespace FICCT.Editor
                 var objetivo=pulsador.gameObject.AddComponent<ObjetivoFICCT>(); objetivo.tipo=TipoObjetivoFICCT.Pulsador;
                 var modelo=Instancia("Assets/Prefabs/Marcador_Alarma.prefab",pulsador,"Modelo"); modelo.localScale=Vector3.one*.75f; objetivo.modelo=modelo;
                 foreach(var c in modelo.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
-                var box=pulsador.gameObject.AddComponent<BoxCollider>(); box.isTrigger=true; box.size=new Vector3(.55f,.55f,.2f);
+                var box=pulsador.gameObject.AddComponent<BoxCollider>(); CorreccionPulsadoresFICCT.Configurar(box);
                 Rotulo("Etiqueta","ALARMA\n[E]",pulsador,new Vector3(0,.5f,-.1f),1.1f);
             }
         }
@@ -328,9 +331,7 @@ namespace FICCT.Editor
                 n.agente.speed=n.velocidadEvacuacion; n.agente.radius=.27f; n.agente.autoRepath=true;
                 n.agente.enabled=false; // Se habilita al iniciar, despues del NavMeshSurface.
                 foreach(var col in t.GetComponentsInChildren<Collider>()) col.isTrigger=true;
-                var color=Color.HSVToRGB((i*.137f)%1,.6f,.8f); if(i>=20 && i<23) color=new Color(1,.35f,.1f);
-                var ropa=MaterialPropio("Ropa_"+(i%8),color); t.Find("Cuerpo").GetComponent<Renderer>().sharedMaterial=ropa;
-                Modelo(PrimitiveType.Sphere,"Cabeza",t,new Vector3(0,1.85f,0),Vector3.one*.3f,MaterialPropio("Piel",new Color(.7f,.48f,.32f)));
+                ModelosNPCFICCT.Asegurar(n);
                 n.rotulo=Rotulo("Identificador",i==23?"PERSONA DESORIENTADA":"PERSONA HERIDA\nNECESITA AYUDA",t,new Vector3(0,2.3f,0),1.3f);
                 n.rotulo.color=i==23?Color.yellow:new Color(1,.5f,.25f); n.rotulo.gameObject.SetActive(false);
                 if(!p.RutaCompleta(posicion,p.encuentro.position)) throw new InvalidOperationException("NPC sin ruta inicial segura: "+n.identificador);
@@ -404,6 +405,8 @@ namespace FICCT.Editor
             Exigir(p.personas.Length==24 && p.personas.Count(n=>n!=null && n.tipo==TipoPersonaFICCT.Normal)==20 && p.personas.Count(n=>n!=null && n.tipo==TipoPersonaFICCT.Rescatable)==3 && p.personas.Count(n=>n!=null && n.tipo==TipoPersonaFICCT.Desorientada)==1,"Se requieren 20 normales + 3 rescatables + 1 desorientado.");
             Exigir(p.personas.All(n=>n!=null && n.agente!=null && n.original!=null && n.gameObject.activeSelf),"NPC o componentes de navegacion inactivos/incompletos.");
             Exigir(p.personas.Where(n=>n!=null).Select(n=>n.identificador).Distinct().Count()==24,"Identificadores NPC repetidos o ausentes.");
+            errors.AddRange(ModelosNPCFICCT.Validar(p.personas));
+            errors.AddRange(InstaladorDecanatoFICCT.Validar(p));
             Exigir(p.salidas.Length==2 && p.salidas.All(s=>s!=null && s.interior!=null && s.exterior!=null),"Dos salidas no configuradas.");
             Exigir(p.senales.Length>=2 && p.senales.All(s=>s!=null && s.soporte!=null && s.soporte.sharedMaterial!=null && s.soporte.sharedMaterial.shader!=null && s.soporte.sharedMaterial.shader.name.Contains("SenalEvacuacion")),"Senales no usan Shader Graph del simulacro.");
             Exigir(p.focos.Length>=4 && p.focos.All(f=>f!=null && f.fuego!=null && f.obstaculo!=null) && p.focos.Any(f=>!f.grande) && p.focos.Any(f=>f.grande && f.esBloqueo),"Focos pequenos/grandes/bloqueo incompletos.");
