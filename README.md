@@ -1,181 +1,172 @@
-# Simulacro de incendio - FICCT
+# Simulacro de Incendio — FICCT 236
 
-## Demostracion: nuevo pulsador junto al Decanato
+Videojuego educativo en primera persona que recrea el módulo 236 de la FICCT y plantea una evacuación ante un incendio. El jugador debe activar la alarma, ayudar a las personas heridas y llegar con vida al punto de encuentro, utilizando el extintor y las rutas disponibles.
 
-Ya agregado y guardado en `Assets/Scenes/FICCT236.unity`: pulsador rojo con centro blanco, fuera de SalaDocentes PB, junto a `Acceso_Este`. Hierarchy: `JugabilidadFICCT/Pulsadores/Pulsador_Decanato_PB`. A 1–2 m, apuntar y pulsar E despues de iniciarse el incendio. Antes indica «Espera a que comience el incendio»; al activar muestra «¡Alarma activada!». Alcance 2,7 m. No reinstalar jugabilidad. Detalles/pruebas: [PULSADOR_DECANATO_FICCT.md](PULSADOR_DECANATO_FICCT.md). Se conservan los otros cinco pulsadores; no hay nuevo EXE/ZIP.
+- **Evaluación:** segundo parcial de Programación Gráfica.
+- **Estudiante:** Angelica Yandira Vásquez Cordero.
+- **Universidad:** Universidad Autónoma Gabriel René Moreno.
+- **Facultad:** Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones.
+- **Unity:** 6.4, versión **6000.4.9f1**.
+- **Escena principal:** [Assets/Scenes/FICCT236.unity](Assets/Scenes/FICCT236.unity).
 
-## Puntaje y Decanato (ampliacion lista para instalar)
+## Ejecutable y video de demostración
 
-**Requiere aplicar el menu localizado en Unity:** `FICCT > Instalar puntaje y Decanato (local)`, luego Ctrl+S. El puente del Editor denego acceso, por lo que no se afirma que esta ampliacion ya este aplicada a la escena. No reinstalar toda la jugabilidad.
+| Recurso | Estado | Descarga |
+|---|---|---|
+| Ejecutable Windows x86-64 | Compilación final nativa, sin modo Development, de la versión final del proyecto: 24 personajes animados, Decanato, puntuación y seis pulsadores. 55,8 MiB. | [SimulacroIncendioFICCT_Windows.zip](https://github.com/yllbbtjqmss/SimulacroIncendioFICCT/releases/download/v1.0/SimulacroIncendioFICCT_Windows.zip) |
+| Video de presentación | **2 minutos y 33 segundos**; MP4/H.264, 1920 × 1080, 30 FPS y audio del videojuego. 76,6 MiB. | [SimulacroIncendioFICCT_Presentacion.mp4](https://github.com/yllbbtjqmss/SimulacroIncendioFICCT/releases/download/v1.0/SimulacroIncendioFICCT_Presentacion.mp4) |
 
-Decano opcional (100), dos Docentes (80), 21 Estudiantes (50): maximo 1310. Solo se puntua en la llegada real al encuentro, una vez por persona. HUD y resumen final muestran total/desglose; R limpia todo. SalaDocentes PB se aprovecha como sector Decanato sin mover arquitectura ni mobiliario original. Conserva los 24 comportamientos anteriores y los tres heridos obligatorios.
+Ambos recursos son archivos descargables de la **[Release v1.0](https://github.com/yllbbtjqmss/SimulacroIncendioFICCT/releases/tag/v1.0)**; no están dentro del código fuente del repositorio. Para jugar, extraer **toda** la carpeta del ZIP en Windows y ejecutar `SimulacroIncendioFICCT.exe`: **no requiere instalar Unity**.
 
-Pruebas ejecutadas: nucleo puro 2071 PASS y compilacion Runtime/Editor desde disco con referencias Unity, sin errores. Pruebas nativas/HUD/NavMesh pendientes de permiso o ejecucion manual. Instrucciones completas, limites y archivos: **[PUNTAJE_DECANATO_FICCT.md](PUNTAJE_DECANATO_FICCT.md)**. No hay nuevo EXE/ZIP.
+## Características del escenario
 
-## Mejora visual de NPC (escena para Play)
+La escena incluye **planta baja y cuatro pisos superiores**, con aulas, laboratorios de computación, escaleras que comunican los niveles, oficinas y baños. El Decanato ocupa un sector de `SalaDocentes` en planta baja; la terraza está en el primer piso y el salón auditorio en el cuarto.
 
-Los 24 NPC de `Assets/Scenes/FICCT236.unity` tienen modelos humanos low poly construidos con geometria propia: cabeza facetada, cabello, cuello, ropa, brazos/manos, piernas y zapatillas. Hay siluetas masculinas/femeninas, seis tonos de piel, diferentes cabellos/ropas y ocho mochilas. Alturas configuradas: 1,55–1,85 m aproximadamente.
+Los exteriores contienen plaza, estacionamientos de autos y motos y un punto de encuentro señalizado. Hay dos salidas de evacuación: **principal frontal** y **salida de emergencia hacia la plaza**, en el sector posterior.
 
-- Abrir esa escena y pulsar **Play**: la mejora ya esta aplicada; **no reinstalar** la jugabilidad.
-- Para aplicarla a otra copia que ya tenga los 24 NPC: **FICCT > Actualizar solo modelos de NPC**, luego **Ctrl+S**. Solo modifica representacion visual, respalda el estado abierto en `Respaldos/NPC_Visual_*` y admite Undo; no abre escenas ni guarda automaticamente sobre cambios propios.
-- **FICCT > Probar modelos de NPC (sin Play)** comprueba proporciones, apoyo del calzado y poses sobre clones temporales.
-- **FICCT > Probar animacion NPC en Play (12 segundos)** ejecuta un ensayo corto y sale de Play automaticamente. Usa alarma/ayuda mediante las APIs existentes solo durante el ensayo; no guarda esos estados. Informe: `Evidencia/NPC/PlayAnimacion.txt`.
-
-`AnimacionPersonaFICCT` solo lee la velocidad real del NavMeshAgent y el estado de ayuda: anima articulaciones al caminar/correr, respira en reposo y mantiene a los tres heridos agachados hasta recibir ayuda. Una solucion geometrica de piernas mantiene horizontales las suelas y evita el rebote flotante. Se conservan el collider y el script docente; solo se ocultan sus renderers antiguos.
-
-**No se genero otro EXE/ZIP para esta mejora.** Los binarios anteriores no contienen estos modelos. Vista renderizada: `Evidencia/NPC/VistaModelos.png`. Las 44 pruebas historicas de jugabilidad permanecen intactas; no confundirlas con el ensayo visual corto.
-
-Proyecto educativo de evacuación en primera persona, basado en los scripts del docente y en la facultad existente. **Unity 6.4: 6000.4.9f1, URP, Input System y AI Navigation ya incluidos.** No requiere assets de pago ni paquetes nuevos.
-
-**Estado verificado:** el player Windows actualizado aprobó **44/44 comprobaciones**, sin excepciones y con salida 0 (`Evidencia/Partida_20261212_070503.json`). Incluye Carve real, recálculo, colores GPU, tres rescates, victoria/derrotas y reinicios. Arquitectura y escenas fuente preservadas. Véase la procedencia Mono y la incidencia de licencia del Editor más abajo; no se afirma un cuarto BuildPipeline completo ni un video grabado.
-
-**Para presentar ahora:** descomprimir `Builds/EntregaFICCT_20261212_070939.zip` y ejecutar `SimulacroIncendioFICCT/SimulacroIncendioFICCT.exe`. ZIP de 91.043.603 bytes, 341 archivos verificados; su copia extraída aprobó nuevamente 44/44 en ventana normal (`Evidencia/Partida_20261212_071037.json`). No hace falta abrir Unity para usarlo.
-
-## Abrir y jugar
-
-**Tras el reinicio del entorno, el Editor solicita activación de licencia.** Para abrirlo de nuevo, iniciar sesión y activar una licencia válida en Unity Hub. No se modificaron licencias ni se intentó eludir esta comprobación. El ejecutable Windows ya construido no necesita Unity Hub para jugar.
-
-1. Abrir esta carpeta desde Unity Hub con **6000.4.9f1**.
-2. Abrir `Assets/Scenes/FICCT236.unity` y esperar a que termine la compilación.
-3. Ejecutar **FICCT > Instalar Jugabilidad Completa**. El menú pide guardar los cambios actuales, crea respaldo y configura el juego sin llamar a generadores arquitectónicos. Sólo es necesario instalar una vez; repetirlo no duplica objetos.
-4. Ejecutar **FICCT > Validar Jugabilidad Completa**. Comprueba referencias/configuración; no sustituye una partida real.
-5. Presionar Play. La partida comienza automáticamente. **No ejecutar Reconstruir Facultad** para instalar jugabilidad.
-
-El instalador no abre otra escena automáticamente ni sobrescribe cambios sin guardar. Usa Undo y conserva respaldo. Los ocho scripts del docente mantienen sus nombres y referencias serializadas; las extensiones aditivas se documentan abajo.
-
-## Ejecutable Windows
-
-Ejecutable probado: `Builds/SimulacroIncendioFICCT/SimulacroIncendioFICCT.exe`.
-
-**Procedencia del ejecutable actual:** último BuildPipeline nativo exitoso (iteración 3) con actualización de `Assembly-CSharp.dll` Mono compilada usando sus opciones PLAYER reales y los source generators de Unity. La DLL nativa original coincidía byte a byte con la salida original del compilador, comprobado antes de actualizar; se conserva en respaldo. `ACTUALIZACION_MONO.json` registra hashes y alcance. La cuarta compilación completa fue interrumpida por el reinicio; no se presenta este hotfix como un nuevo BuildPipeline terminado. El informe de partida determina si la actualización está aprobada.
-
-Entregar **toda la carpeta**, incluidos `UnityPlayer.dll`, `SimulacroIncendioFICCT_Data` y demás archivos, no únicamente el EXE. La evidencia y las limitaciones se registran en `INFORME_FINAL_JUGABILIDAD_FICCT.md`, `PROGRESO_JUGABILIDAD_FICCT.md` y `Evidencia/`.
-
-Menú de generación: **FICCT > Generar ejecutable Windows del simulacro**. Construye una copia integrada de la escena actual en `Assets/FICCTJugabilidad/Build/FICCT236.unity`, sin guardar sobre la escena abierta, y usa esa copia como única escena del ejecutable. Su nombre inicial es FICCT236. El menú de instalación configura además la lista global Windows con `Assets/Scenes/FICCT236.unity` primero y conserva `Escenario.unity` segundo. Se usa el perfil/plataforma Windows x86-64 y las APIs de build compatibles con Unity 6.
-
-Si falta soporte Windows: Unity Hub > Installs > 6000.4.9f1 > Add modules > Windows Build Support (Mono). No es necesario instalar IL2CPP para esta entrega Mono.
+Paredes, pisos y mobiliario con collider son sólidos. El jugador utiliza `CharacterController`. Los NPC tienen colliders **Trigger** para detección e interacción: no bloquean físicamente al jugador; su separación durante la navegación depende de la evitación de `NavMeshAgent`. El fuego también utiliza áreas Trigger: se puede atravesar, pero causa daño.
 
 ## Controles
 
-| Acción | Control |
+| Tecla | Acción |
 |---|---|
-| Caminar | W/A/S/D o flechas |
-| Mirar | Ratón |
-| Correr | Shift (no disponible agachado) |
-| Agacharse | Mantener C; no se incorpora si hay un obstáculo encima |
-| Interacción contextual única | E |
-| Descargar extintor | Mantener clic izquierdo |
-| Pausa/liberar cursor | Escape; Escape de nuevo continúa |
-| Reiniciar desde resultados | R o botón REINICIAR SIMULACRO |
+| W, A, S, D o flechas | Moverse; mantener la dirección deseada. |
+| Ratón | Girar la cámara y apuntar. |
+| Shift izquierdo | Mantener para correr; no se aplica mientras se está agachado. |
+| C | Mantener para agacharse. Al soltar, se incorpora si hay espacio sobre la cabeza. |
+| E | Pulsar una vez para activar pulsadores, recoger extintores, ayudar u orientar personas y accionar puertas o mamparas, según el mensaje contextual. |
+| Clic izquierdo o Enter | Mantener para descargar el extintor equipado. |
+| Esc | Pausar y liberar el cursor; pulsar otra vez para continuar. |
+| R | Reiniciar desde la pantalla de resultados. También está disponible el botón **REINICIAR SIMULACRO**. |
 
-Se reutiliza `InputSystem_Actions.inputactions`. Las acciones Crouch/Interact/Attack tienen referencias propias hacia **ese mismo asset**, no un segundo sistema de entrada. Las puertas y mamparas conservan su lógica de apertura; al existir el selector central dejan de consumir E por su cuenta.
+Las interacciones con E requieren apuntar al objetivo a **2,7 m o menos desde la cámara**, sin una pared interpuesta. En los pulsadores originales, apuntar a la caja roja; en el del Decanato también se puede apuntar a su placa.
 
-## Partida y misiones
+## Cómo se juega
 
-- Inicio normal: 100 de vida, actividad de personas y luces normales, sin daños.
-- A los **10 segundos** se inicia el incendio. El cronómetro empieza entonces.
-- Activar un pulsador con E hace sonar la alarma, cambia iluminación/señales y comienza la evacuación.
-- Si no se activa un pulsador, la alarma automática actúa **30 segundos después del fuego**. **No acredita la misión**; se puede activar un pulsador después.
-- Ayudar con E a **tres personas heridas**, en sectores distintos. Siguen al jugador mediante NavMesh; cuentan como rescatadas sólo al llegar al encuentro.
-- Una persona adicional desorientada necesita E para orientarse, pero **no cuenta como uno de los tres rescates**.
-- Las salidas virtuales usan la entrada existente y la salida hacia plaza. Un bloqueo temporal con fuego grande y Carve obliga a escoger la alternativa disponible.
-- Victoria: jugador vivo en el encuentro, tres rescatados realmente llegados y pulsador completado.
-- Derrota: salud cero o límite de **8 minutos** desde el incendio. Un NPC lento por sí solo no provoca derrota.
-- Los resultados congelan tiempo, daño, propagación e interacciones; muestran vida, rescates, evacuados y misión. Reiniciar recarga la escena y restaura todo.
+1. **Inicio:** se comienza con **100 de vida** y NPC en actividad. El incendio aparece a los **10 segundos**; desde entonces hay **8 minutos (480 segundos)** para completar los objetivos.
+2. **Fuego y humo:** los focos crecen durante **25 segundos**. La propagación intenta activar otro foco a los **25 segundos del incendio** y después cada **12 segundos**, evitando al jugador y a los NPC. Hay hasta **6 focos activos**, incluido el reservado para bloquear una ruta; la niebla aumenta durante **90 segundos**.
+3. **Alarma:** apuntar al pulsador y presionar E ante **[E] Activar alarma**. Antes del incendio pide esperar; al activarlo confirma **¡Alarma activada!**, enciende sirena y luces e inicia la evacuación. La alarma automática suena **30 segundos después del incendio**, pero **no acredita la misión manual**. Las activaciones repetidas no duplican la emergencia.
+4. **Evacuación:** los NPC normales buscan salida; los heridos necesitan ayuda y el Decano, orientación. Desde los **25 segundos de la alarma** puede bloquearse la salida principal si existe una alternativa segura y el área está libre. Cambian las señales y se recalculan las rutas; el bloqueo dura **65 segundos desde su aplicación**.
+5. **Extintor:** recogerlo con E y mantener clic izquierdo apuntando al foco. Dispone de **20 segundos de carga**, alcance de **4 m** y apaga fuegos pequeños con **2,5 segundos de descarga efectiva**; los grandes obligan a buscar otra ruta. Solo se equipa uno y, al agotarlo, se puede recoger otro.
+6. **Supervivencia:** el humo próximo a un foco resta **8 de vida/s de pie** o **3 agachado**, sin acumular zonas superpuestas; la niebla sola no daña. El fuego causa **20 de vida/s**, puede seguir quemando **2 segundos** al salir y sumar su daño al del humo.
+7. **Resultado:** activar un pulsador, llevar a los tres heridos y llegar vivo al encuentro concede la victoria. Salud cero o tiempo agotado provocan derrota. El final detiene daño, tiempo y evacuación y muestra el resumen y puntaje. **R** o **REINICIAR SIMULACRO** comienzan otra partida.
 
-Los tiempos, capacidades y dificultad están expuestos en `JugabilidadFICCT/PartidaFICCT`, sus focos y los componentes asociados.
+## Misiones y objetivos
 
-## Fuego, humo y extintor
+### Obligatorios para ganar
 
-- Focos pequeños: partículas, sonido espacial, luz, quemadura; resistencia inicial de **2,5 segundos de descarga efectiva**.
-- Focos grandes: mayor intensidad/humo y obstáculos dinámicos; no los apaga el extintor portátil.
-- Crecimiento inicial de 25 s, propagación posterior cada 12 s y máximo de seis focos activos, configurables.
-- Humo visual: partículas y niebla progresiva limitada para mantener visibilidad.
-- Daño localizado: **8 vida/s de pie, 3 vida/s agachado**, una sola dosis aunque se solapen zonas. La niebla ambiental sola no hace daño. El encuentro es seguro.
-- Quemadura: conserva los **20 vida/s** y efectos originales del docente.
-- Extintor: E para recoger, 20 s de capacidad, Raycast desde cámara que respeta paredes y espuma desde la boquilla. Sólo se equipa uno; agotado permite recoger otro.
-- Al apagar un foco se detienen llama/luz/audio/daño y Carve. El humo restante termina por su vida de partículas. Un foco usado no se reenciende por propagación.
+1. **Activar manualmente un pulsador de alarma**, incluso si ya sonó la alarma automática.
+2. **Rescatar a las tres personas heridas:** ayudarlas con E y acompañarlas hasta el punto de encuentro.
+3. **Llegar con vida al punto de encuentro.**
 
-## Personas y navegación
+Presionar E sobre un herido solo inicia la ayuda: **no acredita todavía el rescate**. Una persona se registra como evacuada cuando llega a la zona de encuentro; si es uno de los tres heridos y fue ayudada, también se registra como rescatada. Cada identificador se contabiliza una sola vez.
 
-Hay **24 personas activas**: 20 normales, tres rescatables y una desorientada. Se reutiliza `Persona.prefab`; la plantilla anterior se conserva inactiva. Las personas se distribuyen en cinco niveles, hacen pausas/desplazamientos y evacúan a velocidades de 1,8–3,4 m/s.
+### Adicionales
 
-Se comprueban destinos con SamplePosition/CalculatePath. Las rutas de plantas altas se recorren por etapas reales: punto intermedio de PB, interior de la salida, exterior y encuentro. La consulta directa larga desde P2–P4 hasta el extremo norte no resulta completa en el NavMesh existente; la segmentación mantiene comprobación PathComplete en cada tramo, sin cambiar/hornear NavMesh ni teletransportar personas. Las puertas no bloqueadas se abren al evacuar y se revisan de forma escalonada. No se crean ascensores funcionales ni enlaces de navegación que los utilicen.
+- **Orientar al Decano con E** durante la alarma para que evacúe por una salida disponible. No sustituye a ninguno de los tres heridos.
+- Conseguir que lleguen más personas a salvo para aumentar la puntuación.
 
-El bloqueo sólo se activa si la alternativa es alcanzable. Tras Carve, rutas parciales/inválidas o una salida marcada bloqueada provocan selección de otra ruta. No se rehornea NavMesh por frame. Los rescatables siguen por rutas reales y no se teletransportan como mecánica. El encuentro registra identificadores una sola vez y detiene/desactiva agentes llegados para liberar circulación.
+La victoria **no exige evacuar a los 24 personajes ni alcanzar el puntaje máximo**. La partida termina al cumplirse las condiciones obligatorias y entonces deja de registrar nuevas llegadas.
 
-## Shader Graph obligatorio
+### Ubicaciones iniciales
 
-Recurso: `Assets/FICCTJugabilidad/SenalEvacuacion.shadergraph`, URP Unlit, generado con nodos estándar de la versión instalada: Property, Saturate, Subtract, Lerp, Time, Sine, Multiply y Add. **No es un archivo .shader manual.**
+| Elemento | Ubicación en la escena |
+|---|---|
+| Herido `Persona_20` | Planta baja, galería junto a la Biblioteca. |
+| Herido `Persona_21` | Primer piso, `Aula_11`. |
+| Herido `Persona_22` | Segundo piso, `Aula_21`. |
+| Decano `Persona_23` | Planta baja, oficina del Decanato dentro de `SalaDocentes`. |
+| Pulsadores `Pulsador_P0` a `Pulsador_P4` | Uno en cada nivel, junto al sector del ascensor y el hall central. |
+| `Pulsador_Decanato_PB` | Pared exterior del Decanato, junto a `SalaDocentes/Acceso_Este`, a aproximadamente **1,40 m** del suelo. Caja roja con centro blanco y placa **ALARMA DE INCENDIOS**. |
+| Extintores `Extintor_P0` a `Extintor_P4` | Uno por nivel: en PB, pasillo de acceso próximo al Decanato; en los pisos superiores, hall central. |
 
-Propiedades: `_ColorNormal`, `_ColorEmergencia`, `_ColorBloqueado`, `_IntensidadEmisiva`, `_Estado`, `_VelocidadParpadeo`. Estado 0: verde tenue constante; 1: verde intenso pulsante; 2: rojo de advertencia. `SenalFICCT` usa MaterialPropertyBlock para cambiar únicamente el estado de su propia salida. El color/intensidad/parpadeo se calculan en el grafo.
+## Personajes y sistema de puntuación
 
-## Código y referencias de los 23 requisitos
+Los **24 NPC** tienen modelos humanos low poly con variaciones de apariencia y animaciones procedurales de brazos y piernas vinculadas a su velocidad real. Los heridos permanecen agachados hasta recibir ayuda y después se incorporan.
 
-El código de juego nuevo está en `Assets/Scripts/FICCT/Jugabilidad/`. El código exclusivo de Editor está en `Assets/Editor/FICCT/`.
+Se distinguen dos clasificaciones independientes:
 
-| # | Requisito | Implementación | Estado de comprobación |
-|---|---|---|---|
-| 1 | Primera persona | ControladorPrimeraPersona + CharacterController/cámara originales | Compilado; prueba de partida registrada aparte |
-| 2 | Fuego/humo/propagación | Fuego, HumoAmbiente, FocoIncendioFICCT, PartidaFICCT | Implementado; validar con informe nativo |
-| 3 | Fuego.wav/Alarma.wav | AudioSources originales y eventos | Recursos conectados; audio en prueba de partida |
-| 4 | Alarma/emergencia | GestorEmergencia + PartidaFICCT | Implementado, separado de ignición |
-| 5 | Salud/humo/agachado | SaludJugador, controlador, exposición única | Implementado; no segunda salud |
-| 6 | Extintor | InteraccionFICCT + ObjetivoFICCT + prefab propio | Implementado |
-| 7 | Pequeño/grande | FocoIncendioFICCT.grande/resistencia | Implementado |
-| 8 | Mínimo veinte personas | 20 normales + 3 heridos + 1 desorientado | Instanciados en copia nativa |
-| 9 | Actividad previa | PersonaSimulacroFICCT.ActividadNormal | Implementado |
-| 10 | Evacuación variada | PersonaEvacuando + agentes + dos salidas | Rutas iniciales comprobadas; partida aparte |
-| 11 | Desorientado | TipoPersonaFICCT.Desorientada | Implementado |
-| 12 | Tres rescates con E | Ayudar/SeguirJugador/registro único | Implementado |
-| 13 | Pulsador | ObjetivoFICCT.Pulsador + misión del coordinador | Cinco pulsadores conectados |
-| 14 | Bloqueo Carve | Foco grande de bloqueo + obstáculo original | Implementado; prueba dinámica aparte |
-| 15 | Recálculo | ElegirRuta/SolicitarRecalculo/CalculatePath | Implementado |
-| 16 | Shader Graph | SenalEvacuacion.shadergraph + SenalFICCT | Importado; prueba GPU aparte |
-| 17 | Luces emergencia | LucesAlarma + rellenos/balizas/respaldo | Conectado |
-| 18 | Dos salidas | SalidaFICCT principal/plaza | Rutas iniciales nativas comprobadas |
-| 19 | Encuentro | PuntoEncuentroVirtual + ZonaEncuentroFICCT | Conectado, registro único |
-| 20 | Tiempo/contadores/misión | PartidaFICCT + HUDFICCT | Implementado |
-| 21 | Éxito/fracaso/resultados | Terminar + panel HUD | Implementado |
-| 22 | Reinicio | Recarga de escena + Build Settings | Implementado; prueba posterior a ambos finales aparte |
-| 23 | Límites | LimiteEscenario original | Conservado sin modificaciones |
+- **Comportamiento:** 20 normales que realizan actividades y evacúan al sonar la alarma, 3 heridos que siguen al jugador después de recibir ayuda y 1 desorientado —el Decano— que necesita orientación. Las velocidades de evacuación varían entre **1,8 y 3,4 m/s**.
+- **Categoría institucional:** determina el valor de cada llegada, no el comportamiento de navegación. Los tres heridos forman parte de los estudiantes.
 
-**Implementado no significa automáticamente probado en Play.** La evidencia definitiva y cualquier limitación pendiente se encuentran en el informe y en `PROGRESO_JUGABILIDAD_FICCT.md`; no se deben presentar como aprobadas pruebas que no figuren allí.
+| Personaje | Cantidad | Puntos por persona | Puntaje total |
+|---|---:|---:|---:|
+| Decano | 1 | 100 | 100 |
+| Docentes | 2 | 80 | 160 |
+| Estudiantes | 21 | 50 | 1.050 |
+| **Total** | **24** | — | **1.310** |
 
-## Cambios mínimos a scripts existentes
+Los puntos se conceden **únicamente cuando la persona llega a salvo al punto de encuentro**, nunca solo por presionar E. El registro por identificador impide contar dos veces a una misma persona. El HUD muestra total y desglose; los resultados incluyen una clasificación según el porcentaje obtenido.
 
-- `ControladorPrimeraPersona.cs`: acción Crouch, altura/cámara suave, velocidad reducida y comprobación de espacio para incorporarse. minMoveDistance=0 evita descartar movimientos pequeños a FPS altos (fallo descubierto en player real). Conserva campos, movimiento, mirada, carrera y teletransporte originales.
-- `SaludJugador.cs`: API `AplicarDanio`, `VidaActual`, `EstaMuerto`, evento `AlMorir`, bloqueo final de daño y bandera de gestión externa. Conserva quemadura, barra, rojo, partículas y audio. R original permanece para escenas sin coordinador y recarga por nombre.
-- `Fuego.cs`: estado consultable, `Apagar`, intensidad configurable, bloqueo de daño y limpieza de contacto al desactivarse. Conserva Encender y quemadura.
-- `GestorEmergencia.cs`: modo manual opcional y protección contra doble activación. El modo automático original sigue por defecto en escenas no instaladas. En el simulacro los listeners sólo activan sirena y luces.
-- `HumoAmbiente.cs`: densidad consultable, zona segura y restauración; no aplica daño por su cuenta.
-- `LucesAlarma.cs`: referencias a luces normales/luminarias y respaldo; corte de luz artificial mediante componentes y MaterialPropertyBlock. Conserva sus cinco balizas.
-- `PersonaEvacuando.cs`: destino alternativo público y comprobación de agente válido; conserva rebote y Evacuar.
-- `LimiteEscenario.cs`: **sin modificaciones**.
-- `FICCTPuertaInteractiva.cs`/`FICCTMampara.cs`: API de interacción y cesión de E al selector central cuando existe; comportamiento previo conservado fuera del simulacro.
+## Dónde está implementado cada requerimiento
 
-No se usa Reflection para campos privados. El instalador utiliza SerializedObject y referencias públicas de Unity.
+La tabla distingue **código**, **recursos** y **componentes del Inspector**. Las rutas de objetos se expresan desde la raíz `FICCT236` de la escena principal. Los generadores de Editor explican la construcción del escenario; **no se ejecutan para jugar**.
 
-## Pruebas y recuperación
+| Requerimiento | Qué hace | Dónde está implementado |
+|---|---|---|
+| Construcción del edificio | Define la distribución y crea la geometría de los cinco niveles. | [FICCTPlanoDefinitivo.cs](Assets/Scripts/FICCT/FICCTPlanoDefinitivo.cs) y [GeneradorDefinitivoFICCT.cs](Assets/Editor/FICCT/GeneradorDefinitivoFICCT.cs), `Crear`. Inspector: `Edificio/PlantaBaja` y `Piso_1` a `Piso_4`. |
+| Aulas, laboratorios y escaleras | Construye ambientes equipados y conexiones entre pisos. | `Aula` y `Escaleras` en [GeneradorDefinitivoFICCT.cs](Assets/Editor/FICCT/GeneradorDefinitivoFICCT.cs). Datos de ambiente en [FICCTAmbienteDefinitivo.cs](Assets/Scripts/FICCT/FICCTAmbienteDefinitivo.cs). |
+| Salidas de emergencia | Mantiene dos salidas con puntos de paso y estado de bloqueo. | [SalidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/SalidaFICCT.cs). Inspector: `JugabilidadFICCT/SistemaEvacuacion/SalidaPrincipal` y `SalidaEmergenciaPlaza`. |
+| Colisiones de paredes, pisos y objetos | Impide atravesar la geometría sólida. | Inspector: colliders sólidos de `Edificio`, `Exteriores` y mobiliario. Su creación utiliza `BoxCollider` mediante [FICCTObjetos.cs](Assets/Editor/FICCT/FICCTObjetos.cs). |
+| Detección de personas | Permite seleccionarlas y detectar su llegada; no constituye una barrera física para el jugador. | Inspector: `CapsuleCollider` de las instancias de [Persona.prefab](Assets/Prefabs/Persona.prefab), sobrescrito como Trigger en la escena; evitación entre agentes mediante `NavMeshAgent`. |
+| CharacterController | Resuelve desplazamiento, gravedad y contacto del jugador con superficies. | Inspector: `Jugador/CharacterController`. Código: `Mover` en [ControladorPrimeraPersona.cs](Assets/Scripts/ControladorPrimeraPersona.cs). |
+| Primera persona y controles | Movimiento, cámara, carrera y agachado. | `Mirar`, `Mover` y `ActualizarAgachado` en [ControladorPrimeraPersona.cs](Assets/Scripts/ControladorPrimeraPersona.cs); enlaces del Inspector a [InputSystem_Actions.inputactions](Assets/InputSystem_Actions.inputactions). |
+| Límites del escenario | Devuelve al inicio al jugador que cae o sale del área permitida. | [LimiteEscenario.cs](Assets/Scripts/LimiteEscenario.cs), `Update`; volumen `limites` configurado en el Inspector de `Jugador`. |
+| NavMesh | Representa las superficies navegables del edificio y exteriores. | Inspector: `NavMeshSurface` de la raíz de la escena y sus datos guardados en [EntradaTerrazaP1.asset](Assets/FICCTGenerado/Navegacion/EntradaTerrazaP1.asset). |
+| NavMeshAgent | Mueve a cada NPC por caminos válidos, con evitación y velocidades diferentes. | Inspector: `NavMeshAgent` en cada persona; [PersonaEvacuando.cs](Assets/Scripts/Emergencia/PersonaEvacuando.cs), `EvacuarHacia`; [PersonaSimulacroFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PersonaSimulacroFICCT.cs), `AsignarDestino`. |
+| Actividad antes de la alarma | Desplazamientos y pausas entre puntos de actividad del mismo piso. | [PersonaSimulacroFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PersonaSimulacroFICCT.cs), `ActividadNormal`; puntos asignados en el Inspector. |
+| Evacuación automática | Comunica la alarma a los NPC y comienza la salida de quienes pueden evacuar sin ayuda. | [PartidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs), `ActivarAlarma`; [PersonaSimulacroFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PersonaSimulacroFICCT.cs), `RecibirAlarma` y `AvanzarEvacuacion`. |
+| Comportamientos diferentes | Distingue normales, heridos y desorientado. | `TipoPersonaFICCT`, `PuedeAyudarse` y `Update` en [PersonaSimulacroFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PersonaSimulacroFICCT.cs); tipo configurado por NPC en el Inspector. |
+| Modelos humanos y animaciones | Construye modelos geométricos y anima marcha, carrera, reposo e incorporación. | [ModelosNPCFICCT.cs](Assets/Editor/FICCT/ModelosNPCFICCT.cs), `Asegurar`; [AnimacionPersonaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/AnimacionPersonaFICCT.cs), `LateUpdate` y `AplicarPose`. |
+| Rescate de heridos | E inicia la ayuda; los heridos siguen al jugador y se acreditan al llegar. | [InteraccionFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/InteraccionFICCT.cs), `EjecutarSeleccion`; [PersonaSimulacroFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PersonaSimulacroFICCT.cs), `Ayudar` y `SeguirJugador`; [PartidaFICCT.RegistrarPersona](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs). |
+| Orientación del Decano | Identifica su categoría y permite ayudarlo durante la emergencia. | [DatosPersonaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/DatosPersonaFICCT.cs), [OficinaDecanoFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/OficinaDecanoFICCT.cs) y [PersonaSimulacroFICCT.Ayudar](Assets/Scripts/FICCT/Jugabilidad/PersonaSimulacroFICCT.cs). Inspector: `JugabilidadFICCT/DecanatoPB_FICCT`. |
+| Pulsadores de alarma | Selección por Raycast, mensaje contextual y activación con E a 2,7 m. | [ObjetivoFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/ObjetivoFICCT.cs), [InteraccionFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/InteraccionFICCT.cs), `Seleccionar` y `SolicitarInteraccion`; [PartidaFICCT.ActivarAlarma](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs). Inspector: seis objetos en `JugabilidadFICCT/Pulsadores`, con `BoxCollider` Trigger. |
+| Sonidos de fuego y alarma | Reproduce fuego espacial y sirena mediante AudioSource. | [Fuego.wav](Assets/Audio/Fuego.wav), [Alarma.wav](Assets/Audio/Alarma.wav), [Fuego.cs](Assets/Scripts/Emergencia/Fuego.cs), `Encender`; UnityEvent de [GestorEmergencia.cs](Assets/Scripts/Emergencia/GestorEmergencia.cs), `IniciarEmergencia`, configurado en `Emergencia`. |
+| Extintor: Raycast y Particle System | Recoge el equipo, consume carga y proyecta espuma; el Raycast respeta paredes. | [InteraccionFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/InteraccionFICCT.cs), `Equipar`, `Descargar` y `DetenerDescarga`; objetos en `JugabilidadFICCT/Extintores`. |
+| Fuegos pequeños y grandes | Los pequeños admiten extinción; los grandes requieren evitarlos. | [FocoIncendioFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/FocoIncendioFICCT.cs), `Descargar`; campos `grande` y `resistencia` del Inspector. |
+| Crecimiento y propagación del fuego | Aumenta intensidad y activa focos predefinidos con controles de seguridad. | `Update` en [FocoIncendioFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/FocoIncendioFICCT.cs); `IniciarIncendio` y `Propagar` en [PartidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs). |
+| Humo progresivo | Emite partículas y aumenta la niebla ambiental. | Particle Systems de los focos y [HumoAmbiente.cs](Assets/Scripts/Emergencia/HumoAmbiente.cs), `Activar` y `Update`; densidad y duración configuradas en el Inspector. |
+| Daño por humo de pie y agachado | Aplica una sola dosis localizada de 8 o 3 de vida por segundo. | [PartidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs), `AplicarExposicionHumo`; [FocoIncendioFICCT.Expuesto](Assets/Scripts/FICCT/Jugabilidad/FocoIncendioFICCT.cs) y [ControladorPrimeraPersona.Agachado](Assets/Scripts/ControladorPrimeraPersona.cs). |
+| Contacto con fuego y salud | Detecta al jugador sin formar una pared y aplica quemadura, efectos y muerte. | Inspector: `BoxCollider` Trigger del foco. [Fuego.cs](Assets/Scripts/Emergencia/Fuego.cs), `OnTriggerEnter`; [SaludJugador.cs](Assets/Scripts/Emergencia/SaludJugador.cs), `Prender`, `AplicarDanio` y `Perder`. |
+| Bloqueo con NavMeshObstacle y Carve | Recorta temporalmente el área navegable de la salida principal. | Inspector: `NavMeshObstacle` de los focos grandes. [FocoIncendioFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/FocoIncendioFICCT.cs), `Encender`; [PartidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs), `IntentarBloqueo` y `RetirarBloqueo`. |
+| Recálculo de rutas | Descarta salidas bloqueadas y comprueba caminos completos por etapas, incluidas las escaleras. | [PersonaSimulacroFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PersonaSimulacroFICCT.cs), `SolicitarRecalculo`, `ElegirRuta` y `RutaHaciaSalidaDisponible`; [PartidaFICCT.RutaCompleta](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs). |
+| Señales mediante Shader Graph | Verde normal, verde pulsante de emergencia y rojo para salida bloqueada. | [SenalEvacuacion.shadergraph](Assets/FICCTJugabilidad/SenalEvacuacion.shadergraph) y [SenalFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/SenalFICCT.cs), `ActualizarEstado`, mediante `_Estado` y `MaterialPropertyBlock`. |
+| Iluminación de emergencia | Apaga luces normales y activa balizas y respaldo. | [LucesAlarma.cs](Assets/Scripts/Emergencia/LucesAlarma.cs), `Activar` y `Update`; luces y eventos conectados en el Inspector de `Emergencia`. |
+| Sistema de puntuación | Asigna valores por categoría, registra llegadas únicas y calcula la clasificación. | [MarcadorPuntajeFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/MarcadorPuntajeFICCT.cs), `Valor`, `Registrar` y `Clasificacion`; [PartidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs), `RegistrarPersona`. |
+| Punto de encuentro | Detecta jugador y NPC, acredita las llegadas y marca la zona segura. | [ZonaEncuentroFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/ZonaEncuentroFICCT.cs), `OnTriggerEnter`, `OnTriggerStay` y `Update`. Inspector: `JugabilidadFICCT/PuntoEncuentro`, con `BoxCollider` Trigger y `Rigidbody` cinemático. |
+| Cronómetro, HUD y misiones | Muestra tiempo, salud, objetivos, rescates, evacuados, carga y puntaje. | [PartidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs), `Update` y `Objetivo`; [HUDFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/HUDFICCT.cs), `Update`. Inspector: `HUD/HUDSimulacro`. |
+| Victoria y derrota | Evalúa objetivos, zona segura, salud y límite de tiempo. | [PartidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs), `RevisarVictoria`, `AlMorir` y `Terminar`. |
+| Resultados y reinicio | Presenta el resumen final y recarga la escena con R o el botón. | [HUDFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/HUDFICCT.cs), `MostrarResultados`; [PartidaFICCT.cs](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs), `Reiniciar`; botones conectados en el Inspector. |
+| Puertas y mamparas interactivas | Permite accionar accesos con E; durante la evacuación se abren los accesos no bloqueados. | [FICCTPuertaInteractiva.cs](Assets/Scripts/FICCT/FICCTPuertaInteractiva.cs) y [FICCTMampara.cs](Assets/Scripts/FICCT/FICCTMampara.cs), `Interactuar`; [PartidaFICCT.AbrirPuertasDeEvacuacion](Assets/Scripts/FICCT/Jugabilidad/PartidaFICCT.cs). |
 
-- `FICCT > Probar instalacion de jugabilidad en copia nativa`: clona en una escena temporal, desplaza a +1000 X para separar navegación/física, verifica rutas/referencias/idempotencia y firma serializada de arquitectura. No prueba todavía una partida.
-- El Development Player admite `-ficct-autotest -ficct-report "ruta/resultado.json"`. La prueba usa Input System, PhysX, NavMesh, rendering, rescates y recarga reales. Sus tiempos de propagación se aceleran; teletransporta sólo al jugador para preparar casos, nunca a los NPC como seguimiento. No confundir esto con haber realizado un recorrido manual completo.
-- `Tools/Verificar-FICCT.ps1` sólo compila; no se presenta como éxito de Play.
-- `Tools/Ejecutar-PruebasJugadorFICCT.ps1` lanza el player y conserva JSON/log y SHA256 del EXE/runtime. `-ConVentana` usa una ventana normal en lugar de batchmode; `-Ejecutable "ruta.exe"` permite verificar una copia extraída del ZIP.
-- `Tools/Empaquetar-JugabilidadFICCT.py --informe "ruta.json"` rechaza informes fallidos, binarios diferentes del probado y código runtime posterior al build. Incluye documentación/evidencia, comprueba CRC y hashes al extraer; la prueba de la copia extraída se registra por separado.
-- Backups y transcripciones en `Respaldos/`, fuera de Git. El respaldo base es `Respaldos/Jugabilidad_Antes_20261212_045827/`.
-- Las pruebas guardan una copia de recuperación de la escena abierta, nunca sobreescriben su archivo. El menú de instalación usa Undo/rollback.
+## Tecnologías utilizadas
 
-## Git y entrega
+- **Unity 6.4 y C#** para escena, componentes y lógica.
+- **Universal Render Pipeline (URP)** y **Shader Graph** para materiales, iluminación y señales.
+- **Input System** para teclado, ratón y acciones del jugador.
+- **AI Navigation, NavMesh y NavMeshAgent** para navegación y evitación de agentes; **NavMeshObstacle con Carve** para bloqueos dinámicos.
+- **Particle System**, **Raycast** y **AudioSource** para fuego, humo, espuma, selección y sonidos.
+- **Física 3D:** colliders sólidos, Trigger, Rigidbody cinemático y CharacterController.
+- **Canvas, Unity UI y TextMesh Pro** para HUD y resultados.
 
-No hay remoto configurado. Se conserva el commit base `9cb07be` y los commits reales de jugabilidad. Los commits del agente identifican a OpenCode; no falsifican identidad ni fechas. No se ejecutó push.
+## Origen del código
 
-```powershell
-git status
-git log --oneline -5
-# Sólo después de crear/confirmar TU repositorio remoto:
-git remote add origin URL_DE_TU_REPOSITORIO
-git push -u origin main
-```
+- **Base del docente:** los ocho scripts incluidos en `Assets/Scripts.zip`: `ControladorPrimeraPersona`, `LimiteEscenario`, `Fuego`, `GestorEmergencia`, `HumoAmbiente`, `LucesAlarma`, `PersonaEvacuando` y `SaludJugador`. Se reutilizan también los recursos base de fuego, alarma, persona, cámara e interfaz del proyecto proporcionado.
+- **Ampliaciones sobre esa base:** agachado y comprobación de espacio; integración del daño y los resultados; apagado e intensidad del fuego; control de emergencia sin activaciones duplicadas; humo progresivo y zona segura; iluminación de respaldo y destinos alternativos para personas. `LimiteEscenario` conserva su función original.
+- **Incorporaciones del proyecto:** recreación geométrica y mobiliario de la facultad, scripts de `Assets/Scripts/FICCT/`, coordinación de partida, interacciones, comportamientos, rescates, modelos humanos y animación procedural, puntajes, Decanato, HUD y Shader Graph de evacuación. Las herramientas de `Assets/Editor/FICCT/` preparan los recursos y objetos guardados en la escena.
+- **Recursos de terceros:** paquetes de Unity y recursos de TextMesh Pro. La fuente Liberation Sans conserva su [licencia SIL Open Font License 1.1](Assets/TextMesh%20Pro/Fonts/LiberationSans%20-%20OFL.txt). Los modelos humanos son geométricos y sus animaciones se implementan en C#; no se atribuyen al proyecto los paquetes ni los scripts originales del docente.
 
-Library, Temp, Logs, Obj, Builds, respaldos y cachés están excluidos. Para la presentación, seguir `GUION_VIDEO_FICCT.md`. El guion no implica que se haya grabado un video.
+## Cómo ejecutar el proyecto
+
+1. Clonar el repositorio:
+
+   ```bash
+   git clone https://github.com/yllbbtjqmss/SimulacroIncendioFICCT.git
+   ```
+
+2. En **Unity Hub**, agregar la carpeta clonada como proyecto y abrirla con **Unity 6000.4.9f1**. Esperar la importación de recursos, la resolución de paquetes y la compilación.
+3. Abrir **`Assets/Scenes/FICCT236.unity`**.
+4. Pulsar **Play** y hacer clic dentro de **Game** para controlar al jugador.
+5. Activar un pulsador después de comenzar el incendio, ayudar a los tres heridos y acompañarlos al punto de encuentro sin perder toda la salud.
+
+La escena final ya contiene el edificio, la navegación y la jugabilidad configurados: **no requiere reconstruir la facultad ni reinstalar la jugabilidad**. El ascensor forma parte del escenario, pero no es un medio de evacuación funcional; los desplazamientos entre niveles se realizan por las escaleras.
